@@ -1,0 +1,396 @@
+﻿{
+    "id":  "erpWf12LowStockAlert",
+    "name":  "WF12 - ניטור מלאי נמוך (פחות מ-2)",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## 📋 WF12 — ניטור מלאי נמוך (פחות מ-2 יחידות)\n**מטרה:** סורק את `Products`, מזהה מוצרים עם `Stock \u003c 2`, פותח אוטומטית משימת רכש בטבלת `Tasks` ומוכן לשלוח התראת טלגרם למנהל.",
+                                         "height":  130,
+                                         "width":  740,
+                                         "color":  5
+                                     },
+                      "id":  "s-wf12-main",
+                      "name":  "הסבר כללי",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -336
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "rule":  {
+                                                      "interval":  [
+                                                                       {
+                                                                           "field":  "hours",
+                                                                           "hoursInterval":  24
+                                                                       }
+                                                                   ]
+                                                  }
+                                     },
+                      "id":  "wf12-trig",
+                      "name":  "Schedule Trigger - בדיקת מלאי",
+                      "type":  "n8n-nodes-base.scheduleTrigger",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       0,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "⏰ **בדיקה יומית**\nרץ פעם ביום (או ידנית ב-Execute) לבדיקת מלאי.",
+                                         "height":  110,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "s-wf12-n1",
+                      "name":  "הסבר - תזמון",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Products",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf12-prod",
+                      "name":  "שליפת מוצרים מ-Airtable",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       224,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "📦 **שליפת מוצרים**\nקורא את כל המוצרים וכמויות המלאי מ-Products.",
+                                         "height":  110,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "s-wf12-n2",
+                      "name":  "הסבר - מוצרים",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       224,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "loose",
+                                                                            "version":  1
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "low-stock-cond",
+                                                                                   "leftValue":  "={{ Number($json.InStock ?? $json.Stock ?? 999) }}",
+                                                                                   "rightValue":  2,
+                                                                                   "operator":  {
+                                                                                                    "type":  "number",
+                                                                                                    "operation":  "lt"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf12-if",
+                      "name":  "בדיקה: מלאי מתחת ל-2?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       432,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🔀 **תנאי מלאי (\u003c 2)**\nמעביר הלאה רק מוצרים שיש מהם פחות מ-2 יחידות.",
+                                         "height":  110,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "s-wf12-n3",
+                      "name":  "הסבר - תנאי",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       480,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Tasks",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Title":  "=⚠️ מלאי נמוך: להזמין {{ $json.Name }} מהספק (נותרו {{ $json.Stock ?? $json.InStock }} יחידות)",
+                                                                       "Status":  "פתוחה"
+                                                                   }
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf12-task",
+                      "name":  "פתיחת משימת רכש ב-Tasks",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       720,
+                                       -16
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "✅ **פתיחת משימת הזמנה**\nיוצר אוטומטית משימת רכש בטבלת Tasks.",
+                                         "height":  110,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "s-wf12-n4",
+                      "name":  "הסבר - משימת רכש",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       768,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "text":  "=⚠️ *התראת מלאי נמוך — איי.איי אלקטרוניקה*\nמוצר: {{ $(\u0027שליפת מוצרים מ-Airtable\u0027).item.json.Name }}\nנותרו במלאי: {{ $(\u0027שליפת מוצרים מ-Airtable\u0027).item.json.Stock ?? $(\u0027שליפת מוצרים מ-Airtable\u0027).item.json.InStock }} יחידות\nנפתחה משימת הזמנה חדשה בטבלת המשימות.",
+                                         "additionalFields":  {
+
+                                                              },
+                                         "chatId":  "6986610978"
+                                     },
+                      "id":  "wf12-tg",
+                      "name":  "התראת מלאי למנהל בטלגרם",
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       944,
+                                       -16
+                                   ],
+                      "webhookId":  "1a98156a-a50b-4600-8cca-1b38b382d108",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "eykFNwqziFYiX9qj",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "📲 **התראה בטלגרם**\nשולח התראה למנהל (הזיני Chat ID אם תרצי התראה ישירה).",
+                                         "height":  110,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "s-wf12-n5",
+                      "name":  "הסבר - התראת טלגרם",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1024,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Tasks",
+                                                       "mode":  "name"
+                                                   },
+                                         "filterByFormula":  "=AND(FIND(\u0027{{ String($json.Name || \u0027\u0027).replace(/\u0027/g, \u0027\u0027) }}\u0027, {Title}) \u003e 0, {Status} != \u0027הושלם\u0027)",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf12-find-open",
+                      "name":  "חיפוש משימת מלאי פתוחה (Tasks)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       704,
+                                       192
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Tasks",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ],
+                                                         "value":  {
+                                                                       "id":  "={{ $json.id }}",
+                                                                       "Status":  "הושלם"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf12-close-task",
+                      "name":  "סגירת משימת מלאי אוטומטית (הושלם)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       928,
+                                       192
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  }
+              ],
+    "connections":  {
+                        "Schedule Trigger - בדיקת מלאי":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "שליפת מוצרים מ-Airtable",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "שליפת מוצרים מ-Airtable":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "בדיקה: מלאי מתחת ל-2?",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "בדיקה: מלאי מתחת ל-2?":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "פתיחת משימת רכש ב-Tasks",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ],
+                                                                   [
+                                                                       {
+                                                                           "node":  "חיפוש משימת מלאי פתוחה (Tasks)",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "פתיחת משימת רכש ב-Tasks":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "התראת מלאי למנהל בטלגרם",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "חיפוש משימת מלאי פתוחה (Tasks)":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "סגירת משימת מלאי אוטומטית (הושלם)",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

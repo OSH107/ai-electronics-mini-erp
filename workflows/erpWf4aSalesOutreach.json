@@ -1,0 +1,351 @@
+﻿{
+    "id":  "erpWf4aSalesOutreach",
+    "name":  "WF4a - סוכן מכירות (מיילים קרים)",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## 📋 WF4a — סוכן מכירות (מייל HTML מעוצב עם הלוגו)\n**מטרה:** כל 3 שעות שולף ליד אחד בסטטוס `חדש`, מנסח פנייה ב-OpenAI, שולח מייל HTML מעוצב בצבעי איי.איי אלקטרוניקה עם הלוגו ושורת הסרה (סעיף 117), ומעדכן ל-`נשלח מייל`.",
+                                         "height":  150,
+                                         "width":  760,
+                                         "color":  5
+                                     },
+                      "id":  "sticky-main-erpWf4aSalesOutreach",
+                      "name":  "הסבר כללי על האוטומציה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -368
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "⏰ **תזמון (כל 3 שעות)**\nמפעיל אוטומטית את סוכן המכירות מדי 3 שעות.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf4aSalesOutreach-0",
+                      "name":  "הסבר - Schedule Trigger - כל 3 שעות",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "📥 **שליפת ליד אחד**\nמושך ליד אחד בלבד בסטטוס \"חדש\" מטבלת Leads.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf4aSalesOutreach-1",
+                      "name":  "הסבר - שליפת ליד חדש אחד",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       208,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "✍️ **ניסוח מייל קר**\nמשתמש ב-OpenAI כדי לכתוב מייל מכירות אישי בעברית.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf4aSalesOutreach-2",
+                      "name":  "הסבר - ניסוח מייל מכירות (AI)",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       464,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🧠 **מודל השפה (GPT)**\nה\"מוח\" שמבין עברית ומנסח את התשובות והמיילים.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  6
+                                     },
+                      "id":  "sticky-node-erpWf4aSalesOutreach-3",
+                      "name":  "הסבר - OpenAI Chat Model",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       464,
+                                       352
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "📧 **שליחת מייל**\nשולח את המייל שנוסח ישירות לכתובת של הליד דרך Gmail.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf4aSalesOutreach-4",
+                      "name":  "הסבר - שליחת מייל ב-Gmail",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       752,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "💾 **עדכון: נשלח מייל**\nמעדכן ב-Airtable שהמייל נשלח כדי לא לשלוח שוב.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf4aSalesOutreach-5",
+                      "name":  "הסבר - עדכון סטטוס ליד לנשלח",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       992,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "rule":  {
+                                                      "interval":  [
+                                                                       {
+                                                                           "field":  "hours",
+                                                                           "hoursInterval":  3
+                                                                       }
+                                                                   ]
+                                                  }
+                                     },
+                      "id":  "wf4a-trig",
+                      "name":  "Schedule Trigger - כל 3 שעות",
+                      "type":  "n8n-nodes-base.scheduleTrigger",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "notes":  "⏰ תזמון (כל 3 שעות) — מפעיל אוטומטית את סוכן המכירות מדי 3 שעות."
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Leads",
+                                                       "mode":  "name"
+                                                   },
+                                         "filterByFormula":  "={Status}=\u0027חדש\u0027",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf4a-air",
+                      "name":  "שליפת ליד חדש אחד",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       240,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "📥 שליפת ליד אחד — מושך ליד אחד בלבד בסטטוס \"חדש\" מטבלת Leads."
+                  },
+                  {
+                      "parameters":  {
+                                         "promptType":  "define",
+                                         "text":  "=כתוב פסקת פנייה עסקית קצרה, מקצועית ואמינה בעברית עבור ליד חדש (ללא חתימה וללא שורת הסרה — הן נוספות אוטומטית בתבנית ה-HTML):\nשם הליד: {{ $json.Name }}\nחברה: {{ $json.Company }}\nהחברה שלנו: איי.איי אלקטרוניקה בע\"מ (מוצרי אלקטרוניקה מקוריים עם אחריות יבואן רשמי, מחשבים ניידים, סמארטפונים וציוד משרדי לעסקים B2B).\nכתוב רק 2–3 פסקאות קצרות, מכבדות וממוקדות בעברית. אסור להשאיר סוגריים מרובעים."
+                                     },
+                      "id":  "wf4a-ai",
+                      "name":  "ניסוח מייל מכירות (AI)",
+                      "type":  "@n8n/n8n-nodes-langchain.chainLlm",
+                      "typeVersion":  1.4,
+                      "position":  [
+                                       512,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "notes":  "✍️ ניסוח מייל קר — משתמש ב-OpenAI כדי לכתוב מייל מכירות אישי בעברית."
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "value":  "gpt-4o-mini",
+                                                       "mode":  "list"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf4a-llm",
+                      "name":  "OpenAI Chat Model",
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       512,
+                                       240
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "hUzSkFKPQ1Ms7sO5",
+                                                            "name":  "OpenAI account"
+                                                        }
+                                      },
+                      "notes":  "🧠 מודל השפה (GPT) — ה\"מוח\" שמבין עברית ומנסח את התשובות והמיילים."
+                  },
+                  {
+                      "parameters":  {
+                                         "sendTo":  "={{ $(\u0027שליפת ליד חדש אחד\u0027).item.json.Email }}",
+                                         "subject":  "הצעה עסקית מאיי.איי אלקטרוניקה בע\"מ",
+                                         "message":  "=\u003c!DOCTYPE html\u003e\u003chtml lang=\"he\" dir=\"rtl\"\u003e\u003chead\u003e\u003cmeta charset=\"UTF-8\"\u003e\u003c/head\u003e\u003cbody style=\"margin:0;padding:0;background-color:#f0f4f8;font-family:Arial,Helvetica,sans-serif;direction:rtl;text-align:right;\"\u003e\u003ctable role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background-color:#f0f4f8;padding:28px 12px;\"\u003e\u003ctr\u003e\u003ctd align=\"center\"\u003e\u003ctable role=\"presentation\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;width:100%;background-color:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(6,24,44,0.12);border:1px solid #dbe4ee;\"\u003e\u003ctr\u003e\u003ctd align=\"center\" style=\"background-color:#04111f;padding:18px 20px;border-bottom:3px solid #38d9f5;\"\u003e\u003cimg src=\"https://lh3.googleusercontent.com/d/1VwOMEy0uAKU_gEdtwM4ye2QMoy8QSv3e=w600\" alt=\"איי.איי אלקטרוניקה בע\u0026quot;מ\" width=\"210\" style=\"display:block;margin:0 auto;width:210px;max-width:210px;height:auto;border:0;border-radius:8px;\" /\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"padding:32px 30px 24px;color:#1e293b;font-size:15px;line-height:1.8;direction:rtl;text-align:right;\"\u003e{{ $json.text.replace(/\\n/g, \"\u003cbr\u003e\") }}\u003cdiv style=\"text-align:center;margin:28px 0 8px;\"\u003e\u003ca href=\"mailto:oshratbhlevi@gmail.com?subject=תיאום%20שיחת%20היכרות\" style=\"display:inline-block;background-color:#0a2540;color:#ffffff;text-decoration:none;padding:13px 28px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid #38d9f5;\"\u003eלתיאום שיחת היכרות קצרה ←\u003c/a\u003e\u003c/div\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"background-color:#f8fafc;padding:16px 24px;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;text-align:center;font-size:13px;color:#0a2540;font-weight:600;\"\u003e✓ מוצרים מקוריים בלבד \u0026nbsp;\u0026nbsp;|\u0026nbsp;\u0026nbsp; ✓ אחריות יבואן רשמי בישראל \u0026nbsp;\u0026nbsp;|\u0026nbsp;\u0026nbsp; ✓ שירות B2B לעסקים\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"background-color:#06182c;padding:22px 24px;text-align:center;color:#cbd5e1;font-size:12px;line-height:1.7;\"\u003e\u003cdiv style=\"color:#ffffff;font-weight:700;font-size:13px;margin-bottom:4px;\"\u003eאיי.איי אלקטרוניקה בע\u0026quot;מ · ח.פ. 515-678-923\u003c/div\u003e\u003cdiv\u003eרחוב הברזל 30, תל אביב \u0026nbsp;|\u0026nbsp; טלפון: \u003ca href=\"tel:035551234\" style=\"color:#38d9f5;text-decoration:none;\"\u003e03-555-1234\u003c/a\u003e \u0026nbsp;|\u0026nbsp; \u003ca href=\"mailto:oshratbhlevi@gmail.com\" style=\"color:#38d9f5;text-decoration:none;\"\u003eoshratbhlevi@gmail.com\u003c/a\u003e\u003c/div\u003e\u003cdiv style=\"margin-top:10px;color:#94a3b8;font-size:11px;\"\u003eלהסרה מרשימת התפוצה, השיבו למייל זה במילה \u0026quot;הסר\u0026quot;.\u003c/div\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/table\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/table\u003e\u003c/body\u003e\u003c/html\u003e",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf4a-gmail",
+                      "name":  "שליחת מייל ב-Gmail",
+                      "type":  "n8n-nodes-base.gmail",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       784,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "webhookId":  "06b738f7-df02-4090-b766-926191fca3f2",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "5nXTotKYo22hHBL1",
+                                                              "name":  "Gmail account"
+                                                          }
+                                      },
+                      "notes":  "📧 שליחת מייל — שולח את המייל שנוסח ישירות לכתובת של הליד דרך Gmail."
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Leads",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "id":  "={{ $(\u0027שליפת ליד חדש אחד\u0027).item.json.id }}",
+                                                                       "Status":  "נשלח מייל"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf4a-upd",
+                      "name":  "עדכון סטטוס ליד לנשלח",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1040,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "💾 עדכון: נשלח מייל — מעדכן ב-Airtable שהמייל נשלח כדי לא לשלוח שוב."
+                  }
+              ],
+    "connections":  {
+                        "Schedule Trigger - כל 3 שעות":  {
+                                                             "main":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "שליפת ליד חדש אחד",
+                                                                                  "type":  "main",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                         },
+                        "שליפת ליד חדש אחד":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "ניסוח מייל מכירות (AI)",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "ניסוח מייל מכירות (AI)":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "שליחת מייל ב-Gmail",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "שליחת מייל ב-Gmail":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "עדכון סטטוס ליד לנשלח",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "OpenAI Chat Model":  {
+                                                  "ai_languageModel":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "ניסוח מייל מכירות (AI)",
+                                                                                   "type":  "ai_languageModel",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                              }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

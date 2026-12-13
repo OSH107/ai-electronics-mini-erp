@@ -1,0 +1,377 @@
+﻿{
+    "id":  "erpWf5CustomerService",
+    "name":  "WF5 - סוכן שירות לקוחות (Telegram + RAG)",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## 📋 WF5 — סוכן שירות לקוחות (Telegram + RAG)\n**מטרה:** בוט טלגרם ללקוחות (`Telegram - לקוחות`). שולף מידע מ-Qdrant (`topK=6`) ועונה בעברית ממוקדת לפי שאלת הלקוח (מדיניות מלאה בשאלה כללית, ורק הסעיף הרלוונטי בשאלה ספציפית).",
+                                         "height":  150,
+                                         "width":  760,
+                                         "color":  5
+                                     },
+                      "id":  "sticky-main-erpWf5CustomerService",
+                      "name":  "הסבר כללי על האוטומציה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -368
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "💬 **קבלת הודעה מלקוח**\nמופעל אוטומטית כשלקוח שולח הודעה לבוט הטלגרם.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf5CustomerService-0",
+                      "name":  "הסבר - Telegram Trigger - בוט לקוחות",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🤖 **סוכן שירות לקוחות**\nמקבל את שאלת הלקוח, שולף מידע מ-Qdrant ומנסח תשובה.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf5CustomerService-1",
+                      "name":  "הסבר - סוכן שירות לקוחות",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       272,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🧠 **מודל השפה (GPT)**\nה\"מוח\" שמבין עברית ומנסח את התשובות והמיילים.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  6
+                                     },
+                      "id":  "sticky-node-erpWf5CustomerService-2",
+                      "name":  "הסבר - OpenAI Chat Model",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       32,
+                                       352
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🗂️ **זיכרון שיחה**\nזוכר את ההודעות הקודמות של כל לקוח לפי מזהה הצ\u0027אט.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  6
+                                     },
+                      "id":  "sticky-node-erpWf5CustomerService-3",
+                      "name":  "הסבר - Simple Memory",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       272,
+                                       352
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🔍 **כלי חיפוש RAG**\nמאפשר לסוכן לחפש מידע רלוונטי במדיניות ובמוצרים ב-Qdrant.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  6
+                                     },
+                      "id":  "sticky-node-erpWf5CustomerService-4",
+                      "name":  "הסבר - Qdrant Vector Store (RAG)",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       656,
+                                       336
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🧠 **המרה לוקטורים**\nממיר טקסט בעברית למספרים (Embeddings) לחיפוש לפי משמעות.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  6
+                                     },
+                      "id":  "sticky-node-erpWf5CustomerService-5",
+                      "name":  "הסבר - Embeddings OpenAI",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       480,
+                                       576
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "📤 **שליחת תשובה**\nמחזיר ללקוח בטלגרם את התשובה שהסוכן ניסח.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf5CustomerService-6",
+                      "name":  "הסבר - שליחת תשובה בטלגרם",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       608,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "updates":  [
+                                                         "message"
+                                                     ],
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "id":  "wf5-trig",
+                      "name":  "Telegram Trigger - בוט לקוחות",
+                      "type":  "n8n-nodes-base.telegramTrigger",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "webhookId":  "f56e1239-accb-4499-a86f-7f7a475fac74",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "20QX5J5tAdzEl9Hs",
+                                                              "name":  "Telegram - לקוחות"
+                                                          }
+                                      },
+                      "notes":  "💬 קבלת הודעה מלקוח — מופעל אוטומטית כשלקוח שולח הודעה לבוט הטלגרם."
+                  },
+                  {
+                      "parameters":  {
+                                         "promptType":  "define",
+                                         "text":  "={{ $json.message.text }}",
+                                         "options":  {
+                                                         "systemMessage":  "אתה נציג שירות לקוחות אדיב ומקצועי של עסק אלקטרוניקה ישראלי. ענה תמיד בעברית ברורה ומסודרת. חובה להשתמש בכלי החיפוש company_policies_and_products לפני שאתה עונה. כללים חשובים:\n1. אם הלקוח שואל שאלה כללית על המדיניות (למשל \"מה המדיניות שלכם?\") — הצג לו בצורה מסודרת את כל המדיניות הקיימת במאגר בלי להשמיט נושאים.\n2. אם הלקוח שואל על נושא מסוים (למשל ביטול רכישה, החזרות, משלוחים, אחריות או מוצר מסוים) — הצג את כל הפרטים והסעיפים שרלוונטיים לנושא הזה בלבד, ואל תוסיף סעיפים מנושאים אחרים שלא קשורים לשאלה.\n3. ענה רק על סמך המידע שנשלף מהמאגר — אל תמציא מחירים, מדיניות או מוצרים שלא מופיעים בו."
+                                                     }
+                                     },
+                      "id":  "wf5-agent",
+                      "name":  "סוכן שירות לקוחות",
+                      "type":  "@n8n/n8n-nodes-langchain.agent",
+                      "typeVersion":  1.7,
+                      "position":  [
+                                       304,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "notes":  "🤖 סוכן שירות לקוחות — מקבל את שאלת הלקוח, שולף מידע מ-Qdrant ומנסח תשובה."
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "value":  "gpt-4o-mini",
+                                                       "mode":  "list"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf5-llm",
+                      "name":  "OpenAI Chat Model",
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       144,
+                                       224
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "hUzSkFKPQ1Ms7sO5",
+                                                            "name":  "OpenAI account"
+                                                        }
+                                      },
+                      "notes":  "🧠 מודל השפה (GPT) — ה\"מוח\" שמבין עברית ומנסח את התשובות והמיילים."
+                  },
+                  {
+                      "parameters":  {
+                                         "sessionIdType":  "customKey",
+                                         "sessionKey":  "={{ $json.message.chat.id }}"
+                                     },
+                      "id":  "wf5-mem",
+                      "name":  "Simple Memory",
+                      "type":  "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       352,
+                                       240
+                                   ],
+                      "notesInFlow":  false,
+                      "notes":  "🗂️ זיכרון שיחה — זוכר את ההודעות הקודמות של כל לקוח לפי מזהה הצ\u0027אט."
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "retrieve-as-tool",
+                                         "toolName":  "company_policies_and_products",
+                                         "toolDescription":  "חיפוש במדיניות העסק (החזרות, משלוחים, אחריות, שעות פעילות) ובקטלוג המוצרים",
+                                         "qdrantCollection":  {
+                                                                  "__rl":  true,
+                                                                  "value":  "company_policies_products",
+                                                                  "mode":  "id"
+                                                              },
+                                         "topK":  6,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf5-rag",
+                      "name":  "Qdrant Vector Store (RAG)",
+                      "type":  "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       528,
+                                       240
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "qdrantApi":  {
+                                                            "id":  "26zgAshBMG4VFfOq",
+                                                            "name":  "Qdrant account"
+                                                        }
+                                      },
+                      "notes":  "🔍 כלי חיפוש RAG — מאפשר לסוכן לחפש מידע רלוונטי במדיניות ובמוצרים ב-Qdrant."
+                  },
+                  {
+                      "parameters":  {
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf5-emb",
+                      "name":  "Embeddings OpenAI",
+                      "type":  "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       528,
+                                       448
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "hUzSkFKPQ1Ms7sO5",
+                                                            "name":  "OpenAI account"
+                                                        }
+                                      },
+                      "notes":  "🧠 המרה לוקטורים — ממיר טקסט בעברית למספרים (Embeddings) לחיפוש לפי משמעות."
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027Telegram Trigger - בוט לקוחות\u0027).item.json.message.chat.id }}",
+                                         "text":  "={{ $json.output }}",
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false
+                                                              }
+                                     },
+                      "id":  "wf5-send",
+                      "name":  "שליחת תשובה בטלגרם",
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       640,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "webhookId":  "6ae943d9-21a0-4dcf-a1f4-c4be02d37783",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "20QX5J5tAdzEl9Hs",
+                                                              "name":  "Telegram - לקוחות"
+                                                          }
+                                      },
+                      "notes":  "📤 שליחת תשובה — מחזיר ללקוח בטלגרם את התשובה שהסוכן ניסח."
+                  }
+              ],
+    "connections":  {
+                        "Telegram Trigger - בוט לקוחות":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "סוכן שירות לקוחות",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "סוכן שירות לקוחות":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "שליחת תשובה בטלגרם",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "OpenAI Chat Model":  {
+                                                  "ai_languageModel":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "סוכן שירות לקוחות",
+                                                                                   "type":  "ai_languageModel",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                              },
+                        "Simple Memory":  {
+                                              "ai_memory":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "סוכן שירות לקוחות",
+                                                                        "type":  "ai_memory",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                          },
+                        "Qdrant Vector Store (RAG)":  {
+                                                          "ai_tool":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "סוכן שירות לקוחות",
+                                                                                  "type":  "ai_tool",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                      },
+                        "Embeddings OpenAI":  {
+                                                  "ai_embedding":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Qdrant Vector Store (RAG)",
+                                                                               "type":  "ai_embedding",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                              }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

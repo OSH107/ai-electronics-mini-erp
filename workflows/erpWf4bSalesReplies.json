@@ -1,0 +1,279 @@
+﻿{
+    "id":  "erpWf4bSalesReplies",
+    "name":  "WF4b - סוכן מכירות (בדיקת תשובות)",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## 📋 WF4b — סוכן מכירות (בדיקת תשובות + פתיחת משימה)\n**מטרה:** בודק כל 30 דקות מיילים ב-Gmail, מאתר את הליד ב-`Leads`, מעדכן ל-`הגיב למייל` ופותח אוטומטית משימת המשך בטבלת `Tasks`.",
+                                         "height":  150,
+                                         "width":  760,
+                                         "color":  5
+                                     },
+                      "id":  "sticky-main-erpWf4bSalesReplies",
+                      "name":  "הסבר כללי על האוטומציה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -368
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "📧 **בדיקת מייל נכנס**\nסורק כל 30 דקות אם הגיע מייל תשובה חדש ב-Gmail.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf4bSalesReplies-0",
+                      "name":  "הסבר - Gmail Trigger - כל 30 דקות",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🔍 **איתור הליד**\nמחפש בטבלת Leads את הליד לפי כתובת השולח.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf4bSalesReplies-1",
+                      "name":  "הסבר - חיפוש ליד לפי אימייל שולח",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       240,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "💾 **עדכון: הגיב למייל**\nמעדכן את סטטוס הליד ב-Airtable ל-\"הגיב למייל\".",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf4bSalesReplies-2",
+                      "name":  "הסבר - עדכון סטטוס ליד להגיב",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       528,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "pollTimes":  {
+                                                           "item":  [
+                                                                        {
+                                                                            "mode":  "everyX",
+                                                                            "value":  30,
+                                                                            "unit":  "minutes"
+                                                                        }
+                                                                    ]
+                                                       },
+                                         "filters":  {
+
+                                                     }
+                                     },
+                      "id":  "wf4b-trig",
+                      "name":  "Gmail Trigger - כל 30 דקות",
+                      "type":  "n8n-nodes-base.gmailTrigger",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "5nXTotKYo22hHBL1",
+                                                              "name":  "Gmail account"
+                                                          }
+                                      },
+                      "notes":  "📧 בדיקת מייל נכנס — סורק כל 30 דקות אם הגיע מייל תשובה חדש ב-Gmail."
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Leads",
+                                                       "mode":  "name"
+                                                   },
+                                         "filterByFormula":  "=LOWER({Email})=LOWER(\u0027{{ (String($json.From || $json.from || \u0027\u0027).match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}/)?.[0] || \u0027\u0027).trim() }}\u0027)",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf4b-find",
+                      "name":  "חיפוש ליד לפי אימייל שולח",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       288,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "🔍 איתור הליד — מחפש בטבלת Leads את הליד לפי כתובת השולח."
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "tblIbf4bYCyGb0TrD",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "Leads",
+                                                       "cachedResultUrl":  "https://airtable.com/appFTiNC34hI8C5yd/tblIbf4bYCyGb0TrD"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "id":  "={{ $json.id }}",
+                                                                       "Status":  "הגיב למייל"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "id",
+                                                                            "displayName":  "id",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  true,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Name",
+                                                                            "displayName":  "Name",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Email",
+                                                                            "displayName":  "Email",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Company",
+                                                                            "displayName":  "Company",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Status",
+                                                                            "displayName":  "Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Created",
+                                                                            "displayName":  "Created",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  true,
+                                                                            "removed":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf4b-upd",
+                      "name":  "עדכון סטטוס ליד להגיב",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       560,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "💾 עדכון: הגיב למייל — מעדכן את סטטוס הליד ב-Airtable ל-\"הגיב למייל\"."
+                  }
+              ],
+    "connections":  {
+                        "Gmail Trigger - כל 30 דקות":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "חיפוש ליד לפי אימייל שולח",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "חיפוש ליד לפי אימייל שולח":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "עדכון סטטוס ליד להגיב",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                      }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

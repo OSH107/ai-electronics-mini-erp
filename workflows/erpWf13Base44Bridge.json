@@ -1,0 +1,895 @@
+﻿{
+    "id":  "erpWf13Base44Bridge",
+    "name":  "WF13 - גשר חנות ולקוחות (Public API)",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## WF13 — גשר חנות ולקוחות (Public Storefront API)\nמקבל פעולות לקוח בלבד מדף הנחיתה (Base44):\n- `get_table`: שליפת קטלוג ונתונים\n- `new_lead`: יצירת ליד + מייל + משימת חזרה\n- `create_order`: לקוח (Upsert) + חשבונית + הזמנה + פיצול ל-Sales\n- `simulate_payment`: הדמיית סליקת אשראי\n\n*(פעולות המנהל המאובטחות הופרדו ל-WF14!)*",
+                                         "height":  266,
+                                         "width":  688,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-wf13-main",
+                      "name":  "הסבר כללי על האוטומציה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       272,
+                                       -256
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "base44-bridge",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+                                                         "allowedOrigins":  "*"
+                                                     }
+                                     },
+                      "id":  "wf13-webhook",
+                      "name":  "Webhook - קבלת בקשה מ-Base44",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -400,
+                                       256
+                                   ],
+                      "webhookId":  "3cb04eeb-785d-42e3-9700-e00690527c45"
+                  },
+                  {
+                      "parameters":  {
+                                         "rules":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "outputKey":  "get_table",
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "p0",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "get_table",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      },
+                                                                      {
+                                                                          "outputKey":  "new_lead",
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "p1",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "new_lead",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      },
+                                                                      {
+                                                                          "outputKey":  "create_order",
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "p2",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "create_order",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      },
+                                                                      {
+                                                                          "outputKey":  "simulate_payment",
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "p3",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "simulate_payment",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-switch",
+                      "name":  "ניתוב לפי פעולה (action)",
+                      "type":  "n8n-nodes-base.switch",
+                      "typeVersion":  3.2,
+                      "position":  [
+                                       -176,
+                                       256
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "={{ $json.body.table || \"Products\" }}",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-get-table",
+                      "name":  "שליפת נתוני טבלה (Airtable)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       144,
+                                       64
+                                   ],
+                      "alwaysOutputData":  true,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "aggregate":  "aggregateAllItemData",
+                                         "destinationFieldName":  "records",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-agg",
+                      "name":  "איחוד רשומות ל-JSON",
+                      "type":  "n8n-nodes-base.aggregate",
+                      "typeVersion":  1,
+                      "position":  [
+                                       416,
+                                       64
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{ { \"ok\": true, \"records\": ($json.records || []).filter(r =\u003e r \u0026\u0026 r.id) } }}",
+                                         "options":  {
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "name":  "Access-Control-Allow-Origin",
+                                                                                                     "value":  "*"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     },
+                      "id":  "wf13-resp-table",
+                      "name":  "החזרת טבלה ל-Base44",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       656,
+                                       64
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Leads",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Name":  "={{ $json.body.name || $json.body.fullName || \"\" }}",
+                                                                       "Email":  "={{ $json.body.email || \"\" }}",
+                                                                       "Phone":  "={{ $json.body.phone || \"\" }}",
+                                                                       "Company":  "={{ ($json.body.company \u0026\u0026 $json.body.notes) ? ($json.body.company + \" | \" + $json.body.notes) : ($json.body.notes || $json.body.message || $json.body.company || \"\") }}",
+                                                                       "Status":  "חדש"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-lead",
+                      "name":  "יצירת ליד חדש (Leads)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       192,
+                                       448
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "CustomerId":  "={{ $(\"שמירת פרטי לקוח מהאתר (Customers)\").first().json.fields?.CustomerId || $(\"שמירת פרטי לקוח מהאתר (Customers)\").first().json.CustomerId || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.name || \"CUST-WEB\" }}",
+                                                                       "Amount":  "={{ Number($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.subtotal || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.amount || 0) }}",
+                                                                       "LineItems":  "={{ ($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.lineItems || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.items || \"הזמנה מהאתר\") + ($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.paymentMethod ? \" | \" + $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.paymentMethod : \"\") }}",
+                                                                       "Status":  "חדשה"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-order",
+                      "name":  "יצירת חשבונית מהזמנה (Invoices)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       384,
+                                       240
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{ { \"ok\": true, \"recordId\": $json.id || \"\", \"invoiceNumber\": ($(\"יצירת חשבונית מהזמנה (Invoices)\").isExecuted ? ($(\"יצירת חשבונית מהזמנה (Invoices)\").first().json.fields?.InvoiceNumber || $(\"יצירת חשבונית מהזמנה (Invoices)\").first().json.InvoiceNumber || \"\") : \"\") } }}",
+                                         "options":  {
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "name":  "Access-Control-Allow-Origin",
+                                                                                                     "value":  "*"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     },
+                      "id":  "wf13-resp",
+                      "name":  "החזרת תשובה ל-Base44",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       1424,
+                                       432
+                                   ],
+                      "executeOnce":  true
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Orders",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "OrderNumber":  "={{ \"ORD-2026-\" + Math.floor(100 + Math.random() * 900) }}",
+                                                                       "CustomerId":  "={{ $(\"שמירת פרטי לקוח מהאתר (Customers)\").first().json.fields?.CustomerId || $(\"שמירת פרטי לקוח מהאתר (Customers)\").first().json.CustomerId || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.name || \"CUST-WEB\" }}",
+                                                                       "OrderDate":  "={{ $now.toFormat(\"yyyy-MM-dd\") }}",
+                                                                       "Items":  "={{ $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.lineItems || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.items || \"הזמנה מהאתר\" }}",
+                                                                       "Amount":  "={{ Number($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.subtotal || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.amount || 0) }}",
+                                                                       "VatAmount":  "={{ Math.round(Number($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.subtotal || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.amount || 0) * 0.18 * 100) / 100 }}",
+                                                                       "Total":  "={{ Math.round(Number($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.subtotal || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.amount || 0) * 1.18 * 100) / 100 }}",
+                                                                       "Status":  "={{ ($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.paymentMethod \u0026\u0026 !/העברה/.test($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.paymentMethod)) ? \"שולם\" : \"ממתין לתשלום\" }}"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-log-order",
+                      "name":  "תיעוד מכירה בטבלת Orders",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       592,
+                                       240
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "sp1",
+                                                                                     "name":  "transactionId",
+                                                                                     "value":  "={{ \"TXN-\" + Math.floor(100000 + Math.random() * 900000) }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "sp2",
+                                                                                     "name":  "paymentStatus",
+                                                                                     "value":  "approved",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "sp3",
+                                                                                     "name":  "customerName",
+                                                                                     "value":  "={{ $json.body.name || $json.body.customerId || \"לקוח אתר\" }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "sp4",
+                                                                                     "name":  "amount",
+                                                                                     "value":  "={{ Number($json.body.subtotal || $json.body.amount || 0) }}",
+                                                                                     "type":  "number"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "sp5",
+                                                                                     "name":  "installments",
+                                                                                     "value":  "={{ Number($json.body.installments || 1) }}",
+                                                                                     "type":  "number"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "sp6",
+                                                                                     "name":  "paymentMethod",
+                                                                                     "value":  "={{ $json.body.paymentMethod || (\"אשראי (\" + ($json.body.installments || 1) + \" תשלומים)\") }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "sp7",
+                                                                                     "name":  "lineItems",
+                                                                                     "value":  "={{ $json.body.lineItems || \"רכישה באתר\" }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-sim-pay",
+                      "name":  "הדמיית סליקה ואישור תשלום",
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -32,
+                                       608
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "CustomerId":  "={{ $json.customerName }}",
+                                                                       "Amount":  "={{ $json.amount }}",
+                                                                       "LineItems":  "={{ $json.lineItems + \" | \" + $json.paymentMethod + \" | אסמכתא \" + $json.transactionId }}",
+                                                                       "Status":  "חדשה"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-sim-inv",
+                      "name":  "יצירת חשבונית מס קבלה (סליקה)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       464,
+                                       608
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{ { \"ok\": true, \"paymentStatus\": \"approved\", \"transactionId\": $(\"הדמיית סליקה ואישור תשלום\").item.json.transactionId, \"invoiceNumber\": $json.fields?.InvoiceNumber || $json.InvoiceNumber || \"\", \"installments\": $(\"הדמיית סליקה ואישור תשלום\").item.json.installments } }}",
+                                         "options":  {
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "name":  "Access-Control-Allow-Origin",
+                                                                                                     "value":  "*"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     },
+                      "id":  "wf13-sim-resp",
+                      "name":  "החזרת אישור סליקה ל-Base44",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       800,
+                                       608
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Sales",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Date":  "={{ $now.toFormat(\"yyyy-MM-dd\") }}",
+                                                                       "Customer":  "={{ $(\"שמירת פרטי לקוח מהאתר (Customers)\").first().json.id || \"\" }}",
+                                                                       "Product":  "={{ $json.product }}",
+                                                                       "Qty":  "={{ Number($json.qty || 1) }}",
+                                                                       "UnitPrice":  "={{ Number($json.unitPrice || 0) }}",
+                                                                       "InvoiceNumber":  "={{ $(\"יצירת חשבונית מהזמנה (Invoices)\").first().json.fields?.InvoiceNumber || $(\"יצירת חשבונית מהזמנה (Invoices)\").first().json.InvoiceNumber || \"\" }}"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-log-sales",
+                      "name":  "תיעוד מכר בטבלת Sales (הורדת מלאי)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1216,
+                                       240
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "upsert",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Customers",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "matchingColumns":  [
+                                                                                 "Email"
+                                                                             ],
+                                                         "value":  {
+                                                                       "Email":  "={{ $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.email || \"\" }}",
+                                                                       "Name":  "={{ $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.name || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.fullName || \"\" }}",
+                                                                       "Phone":  "={{ $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.phone || \"\" }}",
+                                                                       "Status":  "פעיל"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-save-cust",
+                      "name":  "שמירת פרטי לקוח מהאתר (Customers)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       96,
+                                       240
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "ps1",
+                                                                                     "name":  "saleItems",
+                                                                                     "type":  "array",
+                                                                                     "value":  "={{ (() =\u003e {\n    const b = $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body || {};\n    const raw = String(b.lineItems || b.items || b.product || \"\");\n    const isPay = s =\u003e /אשראי|ביט|העברה|מזומן|אסמכתא|שולם|תשלומים/.test(s);\n    const parts = raw.split(/\\s*\\|\\s*|\\n|,\\s*/).map(s =\u003e s.trim()).filter(s =\u003e s \u0026\u0026 !isPay(s));\n    return parts.map(p =\u003e {\n      const discM = p.match(/\\(הנחה\\s*(\\d+(?:\\.\\d+)?)%\\)/);\n      const disc = discM ? Number(discM[1]) : 0;\n      const pClean = p.replace(/\\s*\\(הנחה\\s*\\d+(?:\\.\\d+)?%\\)/, \"\").trim();\n      const m = pClean.match(/^(.*?)(?:\\s*[x×]\\s*(\\d+))?(?:\\s*@\\s*([\\d.]+))?$/i);\n      const rawUnit = (m \u0026\u0026 m[3]) ? Number(m[3]) : Number(b.subtotal || b.amount || 0);\n      return {\n        product: (m \u0026\u0026 m[1] ? m[1].trim() : pClean),\n        qty: (m \u0026\u0026 m[2]) ? Number(m[2]) : Number(b.qty || 1),\n        unitPrice: Math.round(rawUnit * (1 - disc / 100) * 100) / 100\n      };\n    });\n  })() }}"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-prep-sales",
+                      "name":  "הכנת רשימת פריטים למכר",
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       832,
+                                       240
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "fieldToSplitOut":  "saleItems",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-split-sales",
+                      "name":  "פיצול לשורה לכל מוצר",
+                      "type":  "n8n-nodes-base.splitOut",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1040,
+                                       240
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "sendTo":  "={{ $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.email || \"oshratbhlevi@gmail.com\" }}",
+                                         "subject":  "הצעת מחיר — איי.איי אלקטרוניקה בע\"מ",
+                                         "message":  "={{ \u0027\u003cdiv dir=\"rtl\" style=\"font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f8fafc;padding:24px;border-radius:12px;\"\u003e\u0027\n        + \u0027\u003cdiv style=\"background:#0a2540;color:#fff;padding:22px 24px;border-radius:10px 10px 0 0;border-bottom:4px solid #38d9f5;text-align:center;\"\u003e\u0027\n        + \u0027\u003cimg src=\"https://lh3.googleusercontent.com/d/1VwOMEy0uAKU_gEdtwM4ye2QMoy8QSv3e=w500\" alt=\"איי.איי אלקטרוניקה בע\u0026quot;מ\" width=\"150\" style=\"border-radius:10px;display:block;margin:0 auto 12px;\" /\u003e\u0027\n        + \u0027\u003ch2 style=\"margin:0;font-size:21px;color:#fff;\"\u003eהצעת המחיר שלך מוכנה!\u003c/h2\u003e\u0027\n        + \u0027\u003cdiv style=\"color:#38d9f5;font-size:13px;margin-top:4px;\"\u003eאיי.איי אלקטרוניקה בע\"מ\u003c/div\u003e\u003c/div\u003e\u0027\n        + \u0027\u003cdiv style=\"background:#fff;padding:24px;border-radius:0 0 10px 10px;border:1px solid #e2e8f0;color:#1e293b;line-height:1.8;\"\u003e\u0027\n        + \u0027\u003cp style=\"margin-top:0;\"\u003eשלום \u003cstrong\u003e\u0027 + ($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.name || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.fullName || \u0027לקוח יקר\u0027) + \u0027\u003c/strong\u003e,\u003c/p\u003e\u0027\n        + \u0027\u003cp\u003eתודה שפנית לאיי.איי אלקטרוניקה בע\"מ! קיבלנו את בקשתך להצעת מחיר:\u003c/p\u003e\u0027\n        + \u0027\u003cdiv style=\"background:#f1f5f9;padding:14px 18px;border-right:4px solid #38d9f5;border-radius:6px;margin:16px 0;white-space:pre-line;\"\u003e\u0027\n        + ($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.notes || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.message || \u0027בקשה להצעת מחיר מהאתר\u0027)\n        + \u0027\u003c/div\u003e\u0027\n        + \u0027\u003cp\u003eנשמח לעמוד לשירותך בכל שאלה בטלפון \u003cstrong\u003e03-555-1234\u003c/strong\u003e או במענה למייל זה.\u003c/p\u003e\u0027\n        + \u0027\u003cp style=\"font-size:12px;color:#64748b;margin-bottom:0;text-align:center;\"\u003eאיי.איי אלקטרוניקה בע\"מ | רחוב הברזל 30, תל אביב | support@ai-electronics.co.il\u003c/p\u003e\u0027\n        + \u0027\u003c/div\u003e\u003c/div\u003e\u0027 }}",
+                                         "options":  {
+                                                         "appendAttribution":  false
+                                                     }
+                                     },
+                      "id":  "wf13-lead-gmail",
+                      "name":  "שליחת הצעת מחיר במייל (Gmail)",
+                      "type":  "n8n-nodes-base.gmail",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       624,
+                                       448
+                                   ],
+                      "webhookId":  "0a111f8d-9aa5-48c2-88e7-f93232474a38",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "5nXTotKYo22hHBL1",
+                                                              "name":  "Gmail account"
+                                                          }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Tasks",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Title":  "={{ \"לחזור ללקוח: \" + ($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.name || $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.fullName || \"לקוח אתר\") + ($(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.notes ? \" — \" + $(\"Webhook - קבלת בקשה מ-Base44\").item.json.body.notes : \"\") }}",
+                                                                       "Status":  "פתוחה",
+                                                                       "Priority":  "גבוהה"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-lead-task",
+                      "name":  "פתיחת משימת חזרה ללקוח (Tasks)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       960,
+                                       448
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  }
+              ],
+    "connections":  {
+                        "Webhook - קבלת בקשה מ-Base44":  {
+                                                             "main":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "ניתוב לפי פעולה (action)",
+                                                                                  "type":  "main",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                         },
+                        "ניתוב לפי פעולה (action)":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "שליפת נתוני טבלה (Airtable)",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ],
+                                                                      [
+                                                                          {
+                                                                              "node":  "יצירת ליד חדש (Leads)",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ],
+                                                                      [
+                                                                          {
+                                                                              "node":  "שמירת פרטי לקוח מהאתר (Customers)",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ],
+                                                                      [
+                                                                          {
+                                                                              "node":  "הדמיית סליקה ואישור תשלום",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "שליפת נתוני טבלה (Airtable)":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "איחוד רשומות ל-JSON",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "איחוד רשומות ל-JSON":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "החזרת טבלה ל-Base44",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "יצירת ליד חדש (Leads)":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "שליחת הצעת מחיר במייל (Gmail)",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "שליחת הצעת מחיר במייל (Gmail)":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "פתיחת משימת חזרה ללקוח (Tasks)",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "פתיחת משימת חזרה ללקוח (Tasks)":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "החזרת תשובה ל-Base44",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "שמירת פרטי לקוח מהאתר (Customers)":  {
+                                                                  "main":  [
+                                                                               [
+                                                                                   {
+                                                                                       "node":  "יצירת חשבונית מהזמנה (Invoices)",
+                                                                                       "type":  "main",
+                                                                                       "index":  0
+                                                                                   }
+                                                                               ]
+                                                                           ]
+                                                              },
+                        "יצירת חשבונית מהזמנה (Invoices)":  {
+                                                                "main":  [
+                                                                             [
+                                                                                 {
+                                                                                     "node":  "תיעוד מכירה בטבלת Orders",
+                                                                                     "type":  "main",
+                                                                                     "index":  0
+                                                                                 }
+                                                                             ]
+                                                                         ]
+                                                            },
+                        "תיעוד מכירה בטבלת Orders":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "הכנת רשימת פריטים למכר",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "הכנת רשימת פריטים למכר":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "פיצול לשורה לכל מוצר",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "פיצול לשורה לכל מוצר":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "תיעוד מכר בטבלת Sales (הורדת מלאי)",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "תיעוד מכר בטבלת Sales (הורדת מלאי)":  {
+                                                                   "main":  [
+                                                                                [
+                                                                                    {
+                                                                                        "node":  "החזרת תשובה ל-Base44",
+                                                                                        "type":  "main",
+                                                                                        "index":  0
+                                                                                    }
+                                                                                ]
+                                                                            ]
+                                                               },
+                        "הדמיית סליקה ואישור תשלום":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "יצירת חשבונית מס קבלה (סליקה)",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                      },
+                        "יצירת חשבונית מס קבלה (סליקה)":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "החזרת אישור סליקה ל-Base44",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

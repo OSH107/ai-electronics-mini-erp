@@ -1,0 +1,401 @@
+﻿{
+    "id":  "erpWf3LeadsDedup",
+    "name":  "WF3 - קליטת לידים וסינון כפילויות",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## 📋 WF3 — קליטת לידים וסינון כפילויות\n**מטרה:** מופעל על ליד חדש ב-`Leads`, סופר כפילויות לפי אימייל (`Summarize` + `IF`) ומעדכן סטטוס ל-`כפול` או `חדש`.",
+                                         "height":  150,
+                                         "width":  760,
+                                         "color":  5
+                                     },
+                      "id":  "sticky-main-erpWf3LeadsDedup",
+                      "name":  "הסבר כללי על האוטומציה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -368
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "⚡ **טריגר ליד חדש**\nבודק כל דקה אם נוסף ליד חדש לטבלת Leads.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf3LeadsDedup-0",
+                      "name":  "הסבר - Airtable Trigger - ליד חדש",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🔍 **בדיקת כפילות**\nמחפש ב-Leads את כל השורות עם אותה כתובת אימייל.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf3LeadsDedup-1",
+                      "name":  "הסבר - חיפוש לידים עם אותו אימייל",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       208,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🔢 **ספירת מופעים**\nסופר כמה פעמים האימייל מופיע בטבלה (ללא קוד).",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf3LeadsDedup-2",
+                      "name":  "הסבר - ספירת כפילויות",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       448,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🔀 **תנאי IF**\nבודק אם הספירה גדולה מ-1 (כפול) או שווה ל-1 (חדש).",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf3LeadsDedup-3",
+                      "name":  "הסבר - בדיקה אם כפול",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       688,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🏷️ **עדכון: כפול**\nמעדכן את סטטוס הליד ב-Airtable ל-\"כפול\".",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf3LeadsDedup-4",
+                      "name":  "הסבר - סימון ככפול",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       928,
+                                       -288
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🏷️ **עדכון: חדש**\nמעדכן את סטטוס הליד ל-\"חדש\" כדי שסוכן המכירות יפנה אליו.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf3LeadsDedup-5",
+                      "name":  "הסבר - סימון כחדש למכירות",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       928,
+                                       256
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "pollTimes":  {
+                                                           "item":  [
+                                                                        {
+                                                                            "mode":  "everyMinute"
+                                                                        }
+                                                                    ]
+                                                       },
+                                         "authentication":  "airtableTokenApi",
+                                         "baseId":  {
+                                                        "__rl":  true,
+                                                        "value":  "appFTiNC34hI8C5yd",
+                                                        "mode":  "id"
+                                                    },
+                                         "tableId":  {
+                                                         "__rl":  true,
+                                                         "value":  "Leads",
+                                                         "mode":  "name"
+                                                     },
+                                         "triggerField":  "Created",
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "id":  "wf3-trig",
+                      "name":  "Airtable Trigger - ליד חדש",
+                      "type":  "n8n-nodes-base.airtableTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "⚡ טריגר ליד חדש — בודק כל דקה אם נוסף ליד חדש לטבלת Leads."
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Leads",
+                                                       "mode":  "name"
+                                                   },
+                                         "filterByFormula":  "={Email}=\u0027{{ $json.fields.Email }}\u0027",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf3-find",
+                      "name":  "חיפוש לידים עם אותו אימייל",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       240,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "🔍 בדיקת כפילות — מחפש ב-Leads את כל השורות עם אותה כתובת אימייל."
+                  },
+                  {
+                      "parameters":  {
+                                         "fieldsToSummarize":  {
+                                                                   "values":  [
+                                                                                  {
+                                                                                      "field":  "Email"
+                                                                                  }
+                                                                              ]
+                                                               },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf3-sum",
+                      "name":  "ספירת כפילויות",
+                      "type":  "n8n-nodes-base.summarize",
+                      "typeVersion":  1,
+                      "position":  [
+                                       480,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "notes":  "🔢 ספירת מופעים — סופר כמה פעמים האימייל מופיע בטבלה (ללא קוד)."
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  1
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "c1",
+                                                                                   "leftValue":  "={{ $json.count_Email }}",
+                                                                                   "rightValue":  1,
+                                                                                   "operator":  {
+                                                                                                    "type":  "number",
+                                                                                                    "operation":  "gt"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf3-if",
+                      "name":  "בדיקה אם כפול",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       720,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "notes":  "🔀 תנאי IF — בודק אם הספירה גדולה מ-1 (כפול) או שווה ל-1 (חדש)."
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Leads",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "id":  "={{ $(\u0027Airtable Trigger - ליד חדש\u0027).item.json.id }}",
+                                                                       "Status":  "כפול"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf3-dup",
+                      "name":  "סימון ככפול",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       976,
+                                       -128
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "🏷️ עדכון: כפול — מעדכן את סטטוס הליד ב-Airtable ל-\"כפול\"."
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Leads",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "id":  "={{ $(\u0027Airtable Trigger - ליד חדש\u0027).item.json.id }}",
+                                                                       "Status":  "חדש"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf3-new",
+                      "name":  "סימון כחדש למכירות",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       976,
+                                       80
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "🏷️ עדכון: חדש — מעדכן את סטטוס הליד ל-\"חדש\" כדי שסוכן המכירות יפנה אליו."
+                  }
+              ],
+    "connections":  {
+                        "Airtable Trigger - ליד חדש":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "חיפוש לידים עם אותו אימייל",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "חיפוש לידים עם אותו אימייל":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "ספירת כפילויות",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "ספירת כפילויות":  {
+                                               "main":  [
+                                                            [
+                                                                {
+                                                                    "node":  "בדיקה אם כפול",
+                                                                    "type":  "main",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                           },
+                        "בדיקה אם כפול":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "סימון ככפול",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ],
+                                                           [
+                                                               {
+                                                                   "node":  "סימון כחדש למכירות",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

@@ -1,0 +1,809 @@
+﻿{
+    "id":  "erpWf9ManagerAgent",
+    "name":  "WF9 - סוכן המנהל (Telegram + אנליטיקה)",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## 📋 WF9 — סוכן המנהל המאובטח (Is Owner? + RAG + 8 כלי Airtable)\n**אבטחה:** צומת `Is Owner?` מאמת שהפונה הוא בעל העסק בלבד (אחרים מקבלים `Deny`).\n**יכולות:** קריאת נתונים (`Invoices`, `Expenses`, `Products`, `Orders`, `Tasks`, `Customers`), **יצירת משימות וחשבוניות** ישירות מהטלגרם, ושליפת מדיניות מ-**Qdrant RAG** — אך ורק בעברית!",
+                                         "height":  145,
+                                         "width":  900,
+                                         "color":  5
+                                     },
+                      "id":  "sticky-main-erpWf9ManagerAgent",
+                      "name":  "הסבר כללי על האוטומציה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -64,
+                                       -256
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "updates":  [
+                                                         "message"
+                                                     ],
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "id":  "wf9-trig",
+                      "name":  "Telegram Trigger - בוט מנהל",
+                      "type":  "n8n-nodes-base.telegramTrigger",
+                      "typeVersion":  1.1,
+                      "webhookId":  "ddd61a18-6b84-4d77-be00-e01e3c05c2c6",
+                      "position":  [
+                                       -176,
+                                       -16
+                                   ],
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "eykFNwqziFYiX9qj",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  2
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "c-emp-id",
+                                                                                   "leftValue":  "={{ $json.id }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEmpty"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "c-emp-role",
+                                                                                   "leftValue":  "={{ String($json.Role || \u0027\u0027).includes(\u0027מנהל\u0027) || String($json.Role || \u0027\u0027).toLowerCase().includes(\u0027manager\u0027) }}",
+                                                                                   "rightValue":  true,
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf9-is-owner",
+                      "name":  "Is Owner? (בדיקת בעלים)",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       192,
+                                       -16
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027Telegram Trigger - בוט מנהל\u0027).first().json.message.chat.id }}",
+                                         "text":  "⛔ גישה נדחתה — בוט זה מיועד לבעל העסק בלבד.",
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false
+                                                              }
+                                     },
+                      "id":  "wf9-deny",
+                      "name":  "Deny - אין הרשאה",
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       368,
+                                       32
+                                   ],
+                      "webhookId":  "ae8a682e-0559-403c-ae38-2aa28f9068c4",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "eykFNwqziFYiX9qj",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "promptType":  "define",
+                                         "text":  "={{ $(\u0027Telegram Trigger - בוט מנהל\u0027).first().json.message.text }}",
+                                         "options":  {
+                                                         "systemMessage":  "אתה סוכן האנליטיקה והניהול האישי של בעל העסק איי.איי אלקטרוניקה בע\"מ. ענה תמיד אך ורק בעברית (בלי מילים באנגלית)!\nיש לך גישה ל-RAG של מדיניות העסק, ל-6 כלי קריאה מ-Airtable (Invoices, Expenses, Products, Orders, Tasks, Customers), וגם ל-2 כלי יצירה:\n- אם המנהל מבקש לפתוח משימה -\u003e השתמש ב-create_task.\n- אם המנהל מבקש ליצור חשבונית -\u003e השתמש ב-create_invoice.\n- לשאלות הכנסות, הוצאות, רווח נקי, מלאי (\u003c 4 יחידות) ומשימות -\u003e השתמש בכלי הקריאה המתאימים וחשב במדויק בשקלים (₪).\n- לשאלות על מדיניות העסק -\u003e השתמש בכלי company_policies_rag.\nאל תמציא נתונים שלא נשלפו מהכלים.\n- בעת יצירת חשבונית עם create_invoice: חובה למלא גם את lineItems (שם המוצר שנרכש וכמות) וגם לבדוק את המלאי ב-Products ולהפחית את הכמות שנמכרה באמצעות update_product_stock!"
+                                                     }
+                                     },
+                      "id":  "wf9-agent",
+                      "name":  "סוכן המנהל",
+                      "type":  "@n8n/n8n-nodes-langchain.agent",
+                      "typeVersion":  1.7,
+                      "position":  [
+                                       704,
+                                       -48
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027Telegram Trigger - בוט מנהל\u0027).first().json.message.chat.id }}",
+                                         "text":  "={{ $json.output }}",
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false
+                                                              }
+                                     },
+                      "id":  "wf9-send",
+                      "name":  "שליחת תשובה למנהל",
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       1072,
+                                       -48
+                                   ],
+                      "webhookId":  "1c03791d-6962-4255-a19a-c02c81b649e5",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "eykFNwqziFYiX9qj",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "value":  "gpt-4o-mini",
+                                                       "mode":  "list"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf9-llm",
+                      "name":  "OpenAI Chat Model",
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       128,
+                                       288
+                                   ],
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "hUzSkFKPQ1Ms7sO5",
+                                                            "name":  "OpenAI account"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "sessionIdType":  "customKey",
+                                         "sessionKey":  "={{ $(\u0027Telegram Trigger - בוט מנהל\u0027).first().json.message.chat.id }}"
+                                     },
+                      "id":  "wf9-mem",
+                      "name":  "Simple Memory",
+                      "type":  "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       272,
+                                       288
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "retrieve-as-tool",
+                                         "toolName":  "company_policies_rag",
+                                         "toolDescription":  "חיפוש במדיניות העסק וקטלוג המוצרים",
+                                         "qdrantCollection":  {
+                                                                  "__rl":  true,
+                                                                  "value":  "company_policies_products",
+                                                                  "mode":  "id"
+                                                              },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf9-rag",
+                      "name":  "Qdrant RAG (מדיניות)",
+                      "type":  "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       368,
+                                       288
+                                   ],
+                      "credentials":  {
+                                          "qdrantApi":  {
+                                                            "id":  "26zgAshBMG4VFfOq",
+                                                            "name":  "Qdrant account"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf9-emb",
+                      "name":  "Embeddings OpenAI",
+                      "type":  "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       384,
+                                       464
+                                   ],
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "hUzSkFKPQ1Ms7sO5",
+                                                            "name":  "OpenAI account"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "שליפת כל החשבוניות לצורך חישוב הכנסות, מע\"מ וסטטוסים",
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "t-inv",
+                      "name":  "כלי - חשבוניות (Invoices)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       624,
+                                       304
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "שליפת כל ההוצאות לחישוב סך הוצאות ורווח נקי",
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Expenses",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "t-exp",
+                      "name":  "כלי - הוצאות (Expenses)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       736,
+                                       256
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "שליפת מוצרים, מחירים ומלאי (למשל פחות מ-4 יחידות)",
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Products",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "t-prod",
+                      "name":  "כלי - מוצרים ומלאי (Products)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       864,
+                                       304
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "שליפת הזמנות לצורך בדיקת מוצרים שנמכרו",
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Orders",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "t-ord",
+                      "name":  "כלי - הזמנות (Orders)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       992,
+                                       256
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "שליפת משימות ובדיקת משימות פתוחות",
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Tasks",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "t-task",
+                      "name":  "כלי - משימות (Tasks)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1120,
+                                       320
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "שליפת לקוחות, חברות ומספרי ח.פ.",
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Customers",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "t-cust",
+                      "name":  "כלי - לקוחות (Customers)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1264,
+                                       272
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "יצירת משימה חדשה בטבלת Tasks לפי בקשת המנהל",
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Tasks",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Title":  "={{ $fromAI(\u0027title\u0027, \u0027כותרת המשימה בעברית\u0027) }}",
+                                                                       "Status":  "פתוחה"
+                                                                   }
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "t-create-task",
+                      "name":  "כלי - יצירת משימה (create_task)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1392,
+                                       320
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "יצירת חשבונית חדשה בטבלת Invoices לפי בקשת המנהל",
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "CustomerId":  "={{ $fromAI(\u0027customerId\u0027, \u0027מזהה לקוח למשל CUST-0001\u0027) }}",
+                                                                       "Amount":  "={{ $fromAI(\u0027amount\u0027, \u0027סכום לפני מעמ במספר\u0027, \u0027number\u0027) }}",
+                                                                       "Status":  "חדשה",
+                                                                       "LineItems":  "={{ $fromAI(\u0027lineItems\u0027, \u0027פירוט המוצרים שנרכשו בעברית כולל כמות\u0027) }}"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "t-create-inv",
+                      "name":  "כלי - יצירת חשבונית (create_invoice)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1536,
+                                       272
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Employees",
+                                                       "mode":  "name"
+                                                   },
+                                         "filterByFormula":  "=TRIM({TelegramChatId}\u0026\u0027\u0027)=\u0027{{ $json.message.chat.id }}\u0027",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf9-emp-check",
+                      "name":  "בדיקת הרשאת מנהל (Employees)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       16,
+                                       -16
+                                   ],
+                      "alwaysOutputData":  true,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "descriptionType":  "manual",
+                                         "toolDescription":  "רישום מכירת מוצר בטבלת Orders כדי להפחית אוטומטית את המלאי (InStock מחושב אוטומטית בנוסחה)",
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Orders",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Product":  "={{ $fromAI(\u0027productName\u0027, \u0027שם המוצר המדויק או ה-record id שלו מטבלת Products\u0027) }}",
+                                                                       "Qty":  "={{ $fromAI(\u0027qty\u0027, \u0027כמות היחידות שנמכרו במספר\u0027, \u0027number\u0027) }}"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "t-update-stock",
+                      "name":  "כלי - עדכון מלאי (update_product_stock)",
+                      "type":  "n8n-nodes-base.airtableTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1680,
+                                       320
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  }
+              ],
+    "connections":  {
+                        "Telegram Trigger - בוט מנהל":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "בדיקת הרשאת מנהל (Employees)",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "Is Owner? (בדיקת בעלים)":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "סוכן המנהל",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ],
+                                                                     [
+                                                                         {
+                                                                             "node":  "Deny - אין הרשאה",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "סוכן המנהל":  {
+                                           "main":  [
+                                                        [
+                                                            {
+                                                                "node":  "שליחת תשובה למנהל",
+                                                                "type":  "main",
+                                                                "index":  0
+                                                            }
+                                                        ]
+                                                    ]
+                                       },
+                        "OpenAI Chat Model":  {
+                                                  "ai_languageModel":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "סוכן המנהל",
+                                                                                   "type":  "ai_languageModel",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                              },
+                        "Simple Memory":  {
+                                              "ai_memory":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "סוכן המנהל",
+                                                                        "type":  "ai_memory",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                          },
+                        "Qdrant RAG (מדיניות)":  {
+                                                     "ai_tool":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "סוכן המנהל",
+                                                                             "type":  "ai_tool",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                 },
+                        "Embeddings OpenAI":  {
+                                                  "ai_embedding":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Qdrant RAG (מדיניות)",
+                                                                               "type":  "ai_embedding",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                              },
+                        "כלי - חשבוניות (Invoices)":  {
+                                                          "ai_tool":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "סוכן המנהל",
+                                                                                  "type":  "ai_tool",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                      },
+                        "כלי - הוצאות (Expenses)":  {
+                                                        "ai_tool":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "סוכן המנהל",
+                                                                                "type":  "ai_tool",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                    },
+                        "כלי - מוצרים ומלאי (Products)":  {
+                                                              "ai_tool":  [
+                                                                              [
+                                                                                  {
+                                                                                      "node":  "סוכן המנהל",
+                                                                                      "type":  "ai_tool",
+                                                                                      "index":  0
+                                                                                  }
+                                                                              ]
+                                                                          ]
+                                                          },
+                        "כלי - הזמנות (Orders)":  {
+                                                      "ai_tool":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "סוכן המנהל",
+                                                                              "type":  "ai_tool",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                  },
+                        "כלי - משימות (Tasks)":  {
+                                                     "ai_tool":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "סוכן המנהל",
+                                                                             "type":  "ai_tool",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                 },
+                        "כלי - לקוחות (Customers)":  {
+                                                         "ai_tool":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "סוכן המנהל",
+                                                                                 "type":  "ai_tool",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                     },
+                        "כלי - יצירת משימה (create_task)":  {
+                                                                "ai_tool":  [
+                                                                                [
+                                                                                    {
+                                                                                        "node":  "סוכן המנהל",
+                                                                                        "type":  "ai_tool",
+                                                                                        "index":  0
+                                                                                    }
+                                                                                ]
+                                                                            ]
+                                                            },
+                        "כלי - יצירת חשבונית (create_invoice)":  {
+                                                                     "ai_tool":  [
+                                                                                     [
+                                                                                         {
+                                                                                             "node":  "סוכן המנהל",
+                                                                                             "type":  "ai_tool",
+                                                                                             "index":  0
+                                                                                         }
+                                                                                     ]
+                                                                                 ]
+                                                                 },
+                        "בדיקת הרשאת מנהל (Employees)":  {
+                                                             "main":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "Is Owner? (בדיקת בעלים)",
+                                                                                  "type":  "main",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                         },
+                        "כלי - עדכון מלאי (update_product_stock)":  {
+                                                                        "ai_tool":  [
+                                                                                        [
+                                                                                            {
+                                                                                                "node":  "סוכן המנהל",
+                                                                                                "type":  "ai_tool",
+                                                                                                "index":  0
+                                                                                            }
+                                                                                        ]
+                                                                                    ]
+                                                                    }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

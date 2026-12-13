@@ -1,0 +1,427 @@
+﻿{
+    "id":  "erpWf1InvoicesVat",
+    "name":  "WF1 - אימות חשבוניות וחישוב מע\"מ",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## 📋 WF1 — אימות חשבוניות וחישוב מע\"מ (18%)\n**מטרה:** מופעל כשנוצרת חשבונית חדשה ב-`Invoices`, מחשב מע\"מ 18% (`VatAmount`) וסה\"כ (`Total`), ומעדכן סטטוס ל-`מוכן להפקה`.",
+                                         "height":  150,
+                                         "width":  760,
+                                         "color":  5
+                                     },
+                      "id":  "sticky-main-erpWf1InvoicesVat",
+                      "name":  "הסבר כללי על האוטומציה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -368
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "⚡ **טריגר חשבונית**\nבודק כל דקה אם נוספה חשבונית חדשה ב-Invoices.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf1InvoicesVat-0",
+                      "name":  "הסבר - Airtable Trigger - חשבונית חדשה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -48,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🧮 **חישוב מע\"מ 18%**\nמחשב אוטומטית VatAmount, Total ומגדיר סטטוס \"מוכן להפקה\".",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf1InvoicesVat-1",
+                      "name":  "הסבר - חישוב מע\"מ 18% וסה\"כ",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       432,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "💾 **עדכון חשבונית**\nשומר את המע\"מ, הסה\"כ והסטטוס בחזרה ב-Airtable.",
+                                         "height":  115,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "sticky-node-erpWf1InvoicesVat-2",
+                      "name":  "הסבר - עדכון חשבונית ב-Airtable",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       880,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "pollTimes":  {
+                                                           "item":  [
+                                                                        {
+                                                                            "mode":  "everyMinute"
+                                                                        }
+                                                                    ]
+                                                       },
+                                         "authentication":  "airtableTokenApi",
+                                         "baseId":  {
+                                                        "__rl":  true,
+                                                        "mode":  "id",
+                                                        "value":  "appFTiNC34hI8C5yd"
+                                                    },
+                                         "tableId":  {
+                                                         "__rl":  true,
+                                                         "mode":  "id",
+                                                         "value":  "Invoices"
+                                                     },
+                                         "triggerField":  "Created",
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "id":  "wf1-trig",
+                      "name":  "Airtable Trigger - חשבונית חדשה",
+                      "type":  "n8n-nodes-base.airtableTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "⚡ טריגר חשבונית — בודק כל דקה אם נוספה חשבונית חדשה ב-Invoices."
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "v1",
+                                                                                     "name":  "recordId",
+                                                                                     "value":  "={{ $json.id }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "v2",
+                                                                                     "name":  "VatAmount",
+                                                                                     "value":  "={{ Math.round(($json.fields.Amount || 0) * 0.18 * 100) / 100 }}",
+                                                                                     "type":  "number"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "v3",
+                                                                                     "name":  "Total",
+                                                                                     "value":  "={{ Math.round(($json.fields.Amount || 0) * 1.18 * 100) / 100 }}",
+                                                                                     "type":  "number"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "v4",
+                                                                                     "name":  "Status",
+                                                                                     "value":  "מוכן להפקה",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf1-set",
+                      "name":  "חישוב מע\"מ 18% וסה\"כ",
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       720,
+                                       -32
+                                   ],
+                      "notesInFlow":  false,
+                      "notes":  "🧮 חישוב מע\"מ 18% — מחשב אוטומטית VatAmount, Total ומגדיר סטטוס \"מוכן להפקה\"."
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "id":  "={{ $json.recordId }}",
+                                                                       "VatAmount":  "={{ $json.VatAmount }}",
+                                                                       "Total":  "={{ $json.Total }}",
+                                                                       "Status":  "={{ $json.Status }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf1-upd",
+                      "name":  "עדכון חשבונית ב-Airtable",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       928,
+                                       -16
+                                   ],
+                      "notesInFlow":  false,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "notes":  "💾 עדכון חשבונית — שומר את המע\"מ, הסה\"כ והסטטוס בחזרה ב-Airtable."
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "loose",
+                                                                            "version":  1
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "c-cust",
+                                                                                   "leftValue":  "={{ $json.fields.CustomerId }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEmpty"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "c-amt",
+                                                                                   "leftValue":  "={{ Number($json.fields.Amount || 0) }}",
+                                                                                   "rightValue":  0,
+                                                                                   "operator":  {
+                                                                                                    "type":  "number",
+                                                                                                    "operation":  "gt"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf1-val-if",
+                      "name":  "אימות פרטים (לקוח וסכום \u003e 0)",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       432,
+                                       -16
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "🛡️ **אימות לפני הפקה**\nבודק שקיים מזהה לקוח וסכום חיובי (\u003e 0) לפני חישוב מע\"מ והפקה.",
+                                         "height":  110,
+                                         "width":  210,
+                                         "color":  4
+                                     },
+                      "id":  "s-wf1-val",
+                      "name":  "הסבר - אימות פרטים",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       192,
+                                       -160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "id":  "={{ $json.id }}",
+                                                                       "Status":  "לא תקין"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ]
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf1-val-err",
+                      "name":  "סימון שגיאת אימות ב-Airtable",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       688,
+                                       176
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "loose",
+                                                                            "version":  1
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "g-1",
+                                                                                   "leftValue":  "={{ $json.fields.Status || \u0027\u0027 }}",
+                                                                                   "rightValue":  "הופק",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEquals"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "g-2",
+                                                                                   "leftValue":  "={{ $json.fields.Status || \u0027\u0027 }}",
+                                                                                   "rightValue":  "מוכן להפקה",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEquals"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "g-3",
+                                                                                   "leftValue":  "={{ $json.fields.Status || \u0027\u0027 }}",
+                                                                                   "rightValue":  "לא תקין",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEquals"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "g-4",
+                                                                                   "leftValue":  "={{ $json.fields.Status || \u0027\u0027 }}",
+                                                                                   "rightValue":  "שולם",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEquals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf1-guard-new",
+                      "name":  "רק חשבוניות חדשות?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       192,
+                                       0
+                                   ]
+                  }
+              ],
+    "connections":  {
+                        "Airtable Trigger - חשבונית חדשה":  {
+                                                                "main":  [
+                                                                             [
+                                                                                 {
+                                                                                     "node":  "רק חשבוניות חדשות?",
+                                                                                     "type":  "main",
+                                                                                     "index":  0
+                                                                                 }
+                                                                             ]
+                                                                         ]
+                                                            },
+                        "חישוב מע\"מ 18% וסה\"כ":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "עדכון חשבונית ב-Airtable",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "אימות פרטים (לקוח וסכום \u003e 0)":  {
+                                                                  "main":  [
+                                                                               [
+                                                                                   {
+                                                                                       "node":  "חישוב מע\"מ 18% וסה\"כ",
+                                                                                       "type":  "main",
+                                                                                       "index":  0
+                                                                                   }
+                                                                               ],
+                                                                               [
+                                                                                   {
+                                                                                       "node":  "סימון שגיאת אימות ב-Airtable",
+                                                                                       "type":  "main",
+                                                                                       "index":  0
+                                                                                   }
+                                                                               ]
+                                                                           ]
+                                                              },
+                        "רק חשבוניות חדשות?":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "אימות פרטים (לקוח וסכום \u003e 0)",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ],
+                                                                [
+
+                                                                ]
+                                                            ]
+                                               }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

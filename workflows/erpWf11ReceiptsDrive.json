@@ -1,0 +1,351 @@
+﻿{
+    "id":  "erpWf11ReceiptsDrive",
+    "name":  "WF11 - הפקת קבלה והעלאה לדרייב",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## 📋 WF11 — הפקת קבלה (ללא מע\"מ) ← Drive + Files\n**מטרה:** מפיק קבלות מטבלת `Receipts` (עם אמצעי תשלום וללא תוספת מע\"מ) בעיצוב הממותג עם הלוגו, מעלה לדרייב ומתעד בטבלת `Files`.",
+                                         "height":  140,
+                                         "width":  760,
+                                         "color":  5
+                                     },
+                      "id":  "s-wf11-main",
+                      "name":  "הסבר כללי",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       304,
+                                       -272
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "rule":  {
+                                                      "interval":  [
+                                                                       {
+                                                                           "field":  "minutes"
+                                                                       }
+                                                                   ]
+                                                  }
+                                     },
+                      "id":  "wf11-trig",
+                      "name":  "Schedule Trigger - קבלות",
+                      "type":  "n8n-nodes-base.scheduleTrigger",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       48,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Receipts",
+                                                       "mode":  "name"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf11-air",
+                      "name":  "שליפת קבלות מוכנות להפקה",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       256,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Customers",
+                                                       "mode":  "name"
+                                                   },
+                                         "filterByFormula":  "={CustomerId}=\u0027{{ $json.CustomerId }}\u0027",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf11-cust",
+                      "name":  "שליפת פרטי לקוח",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       416,
+                                       0
+                                   ],
+                      "alwaysOutputData":  true,
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "r1",
+                                                                                     "name":  "html_content",
+                                                                                     "value":  "=\u003c!DOCTYPE html\u003e\u003chtml lang=\"he\" dir=\"rtl\"\u003e\u003chead\u003e\u003cmeta charset=\"UTF-8\"\u003e\u003ctitle\u003eקבלה {{ $(\"שליפת קבלות מוכנות להפקה\").item.json.ReceiptNumber || $(\"שליפת קבלות מוכנות להפקה\").item.json.DocNumber }}\u003c/title\u003e\u003cstyle\u003ebody{margin:0;padding:28px;background:#f5f7fa;font-family:Arial,sans-serif;color:#1e293b;direction:rtl}.sheet{max-width:740px;margin:0 auto;background:#fff;border-radius:10px;border:1px solid #dbe4ee;overflow:hidden}.header{background:#fff;padding:20px 30px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0a2540}.header img{width:105px;height:auto;border-radius:8px}.biz{text-align:left;font-size:12.5px;line-height:1.65;color:#475569}.biz strong{color:#06182c;font-size:15px;display:block}.content{padding:26px 30px}.meta{display:flex;flex-wrap:wrap;gap:24px;margin:18px 0;background:#f8fafc;padding:14px 18px;border-radius:8px;border:1px solid #e2e8f0;font-size:13.5px}.meta div strong{display:block;color:#64748b;font-size:11.5px}table{width:100%;border-collapse:collapse}th{background:#f8fafc;color:#06182c;padding:10px 12px;text-align:right;border-top:2px solid #0a2540;border-bottom:2px solid #0a2540}td{padding:12px;border-bottom:1px solid #e2e8f0}.total-box{margin-top:20px;margin-right:auto;width:260px;border:1.5px solid #0a2540;border-radius:8px;padding:14px 18px;font-size:17px;font-weight:800;display:flex;justify-content:space-between}.footer{text-align:center;padding:14px;font-size:11.5px;color:#64748b;border-top:1px solid #e2e8f0}\u003c/style\u003e\u003c/head\u003e\u003cbody\u003e\u003cdiv class=\"sheet\"\u003e\u003cdiv class=\"header\"\u003e\u003cimg src=\"https://lh3.googleusercontent.com/d/1VwOMEy0uAKU_gEdtwM4ye2QMoy8QSv3e=w600\" alt=\"איי.איי אלקטרוניקה\" /\u003e\u003cdiv class=\"biz\"\u003e\u003cstrong\u003eאיי.איי אלקטרוניקה בע\"מ\u003c/strong\u003eח.פ. 515-678-923\u003cbr\u003eרחוב הברזל 30, תל אביב\u003cbr\u003e03-555-1234 · support@ai-electronics.co.il\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"content\"\u003e\u003ch1\u003eקבלה מספר {{ $(\"שליפת קבלות מוכנות להפקה\").item.json.ReceiptNumber || $(\"שליפת קבלות מוכנות להפקה\").item.json.DocNumber || \"1\" }}\u003c/h1\u003e\u003cdiv class=\"meta\"\u003e\u003cdiv\u003e\u003cstrong\u003eהתקבל מ-\u003c/strong\u003e{{ $json.Company || $json.Name || $(\"שליפת קבלות מוכנות להפקה\").item.json.CustomerId }}\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eאמצעי תשלום\u003c/strong\u003e{{ $(\"שליפת קבלות מוכנות להפקה\").item.json.PaymentMethod || \"העברה בנקאית / אשראי\" }}\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eתאריך\u003c/strong\u003e{{ $now.toFormat(\"dd/MM/yyyy\") }}\u003c/div\u003e\u003c/div\u003e\u003ctable\u003e\u003cthead\u003e\u003ctr\u003e\u003cth\u003eפירוט תשלום\u003c/th\u003e\u003cth\u003eאמצעי תשלום\u003c/th\u003e\u003cth\u003eסכום שהתקבל\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd\u003eתשלום עבור הזמנה / חשבונית {{ $(\"שליפת קבלות מוכנות להפקה\").item.json.RelatedInvoice || \"\" }}\u003c/td\u003e\u003ctd\u003e{{ $(\"שליפת קבלות מוכנות להפקה\").item.json.PaymentMethod || \"אשראי / העברה\" }}\u003c/td\u003e\u003ctd\u003e\u003cstrong\u003e{{ $(\"שליפת קבלות מוכנות להפקה\").item.json.Amount || $(\"שליפת קבלות מוכנות להפקה\").item.json.Total }} ₪\u003c/strong\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cdiv class=\"total-box\"\u003e\u003cspan\u003eסה\"כ התקבל:\u003c/span\u003e\u003cspan\u003e{{ $(\"שליפת קבלות מוכנות להפקה\").item.json.Amount || $(\"שליפת קבלות מוכנות להפקה\").item.json.Total }} ₪\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"footer\"\u003eקבלה ממוחשבת — איי.איי אלקטרוניקה בע\"מ (ללא תוספת מע\"מ)\u003c/div\u003e\u003c/div\u003e\u003c/body\u003e\u003c/html\u003e",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf11-html",
+                      "name":  "בניית HTML קבלה",
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       560,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "toText",
+                                         "sourceProperty":  "html_content",
+                                         "options":  {
+                                                         "fileName":  "=receipt-{{ $(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.ReceiptNumber || $(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.DocNumber || $now.toFormat(\u0027yyyyMMddHHmm\u0027) }}.html"
+                                                     }
+                                     },
+                      "id":  "wf11-file",
+                      "name":  "המרה לקובץ HTML",
+                      "type":  "n8n-nodes-base.convertToFile",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       736,
+                                       0
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "name":  "=receipt-{{ $(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.ReceiptNumber || $(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.DocNumber || $now.toFormat(\u0027yyyyMMddHHmm\u0027) }}.html",
+                                         "driveId":  {
+                                                         "__rl":  true,
+                                                         "mode":  "list",
+                                                         "value":  "My Drive"
+                                                     },
+                                         "folderId":  {
+                                                          "__rl":  true,
+                                                          "mode":  "list",
+                                                          "value":  "root"
+                                                      },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf11-drive",
+                      "name":  "העלאה ל-Google Drive",
+                      "type":  "n8n-nodes-base.googleDrive",
+                      "typeVersion":  3,
+                      "position":  [
+                                       896,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "googleDriveOAuth2Api":  {
+                                                                       "id":  "zKzqpZwIEvDb5KZc",
+                                                                       "name":  "Google Drive account"
+                                                                   }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Receipts",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "id":  "={{ $(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.id }}",
+                                                                       "Status":  "הופק"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf11-upd",
+                      "name":  "עדכון קבלה ב-Airtable",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1088,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Files",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "FileName":  "={{ $(\u0027העלאה ל-Google Drive\u0027).item.json.name }}",
+                                                                       "DriveLink":  "={{ $(\u0027העלאה ל-Google Drive\u0027).item.json.webViewLink }}",
+                                                                       "DocType":  "קבלה",
+                                                                       "Year":  "={{ $now.year }}",
+                                                                       "Month":  "={{ $now.month }}"
+                                                                   }
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf11-files",
+                      "name":  "תיעוד קבלה בטבלת Files",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1264,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  }
+              ],
+    "connections":  {
+                        "Schedule Trigger - קבלות":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "שליפת קבלות מוכנות להפקה",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "שליפת קבלות מוכנות להפקה":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "שליפת פרטי לקוח",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "שליפת פרטי לקוח":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "בניית HTML קבלה",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "בניית HTML קבלה":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "המרה לקובץ HTML",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "המרה לקובץ HTML":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "העלאה ל-Google Drive",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "העלאה ל-Google Drive":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "עדכון קבלה ב-Airtable",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "עדכון קבלה ב-Airtable":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "תיעוד קבלה בטבלת Files",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

@@ -1,0 +1,684 @@
+﻿{
+    "id":  "erpWf14AdminBridge",
+    "name":  "WF14 - גשר מנהל מאובטח (Admin API)",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "content":  "## WF14 — גשר מנהל מאובטח (Admin API)\nמקבל פעולות ניהול מ-Base44 בלבד, מאומת באמצעות Header סודי (`X-Admin-Key`):\n- `mark_invoice_paid`: יצירת קבלה + עדכון חשבונית ל-שולם + שליחת קבלה ב-Gmail\n- `add_purchase`: קליטת רכש ל-Purchases (מעדכן מלאי)\n- `save_record` / `update_record` / `delete_record`: ניהול רשומות מאובטח ב-Airtable\n- בקשה ללא מפתח תקין -\u003e נחסמת מיד עם `401 Unauthorized`!",
+                                         "height":  230,
+                                         "width":  720,
+                                         "color":  5
+                                     },
+                      "id":  "sticky-wf14-main",
+                      "name":  "הסבר כללי על האוטומציה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       112,
+                                       -304
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "base44-admin-bridge",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+                                                         "allowedOrigins":  "*"
+                                                     }
+                                     },
+                      "id":  "wf14-webhook",
+                      "name":  "Webhook - בקשת מנהל (Admin)",
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -448,
+                                       160
+                                   ],
+                      "webhookId":  "11f4537d-4938-4f7f-8a15-738b201bd679"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "loose",
+                                                                            "version":  1
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "auth-1",
+                                                                                   "leftValue":  "={{ $json.headers[\"x-admin-key\"] || $json.body.adminKey || \"\" }}",
+                                                                                   "rightValue":  "YOUR_ADMIN_API_KEY",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf14-auth-if",
+                      "name":  "אימות מפתח מנהל (X-Admin-Key)",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       -224,
+                                       160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "{\"ok\": false, \"error\": \"Unauthorized — Invalid Admin Key\"}",
+                                         "options":  {
+                                                         "responseCode":  401,
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "name":  "Access-Control-Allow-Origin",
+                                                                                                     "value":  "*"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     },
+                      "id":  "wf14-unauth",
+                      "name":  "דחייה — אין הרשאה (401)",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       -16,
+                                       400
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "rules":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "a0",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "mark_invoice_paid",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "a1",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "add_purchase",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "a2",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "save_record",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "a3",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "update_record",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  false,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "loose",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "a4",
+                                                                                                                    "leftValue":  "={{ $json.body.action }}",
+                                                                                                                    "rightValue":  "delete_record",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf14-switch",
+                      "name":  "ניתוב פעולות מנהל",
+                      "type":  "n8n-nodes-base.switch",
+                      "typeVersion":  3.2,
+                      "position":  [
+                                       -16,
+                                       48
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Receipts",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "CustomerId":  "={{ $json.body.customerId || \"\" }}",
+                                                                       "Amount":  "={{ Number($json.body.amount || $json.body.total || 0) }}",
+                                                                       "PaymentMethod":  "={{ $json.body.paymentMethod || \"אשראי\" }}"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-receipt",
+                      "name":  "יצירת קבלה (Receipts)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       432,
+                                       16
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{ { \"ok\": true, \"recordId\": $json.id || \"\" } }}",
+                                         "options":  {
+                                                         "responseHeaders":  {
+                                                                                 "entries":  [
+                                                                                                 {
+                                                                                                     "name":  "Access-Control-Allow-Origin",
+                                                                                                     "value":  "*"
+                                                                                                 }
+                                                                                             ]
+                                                                             }
+                                                     }
+                                     },
+                      "id":  "wf13-resp",
+                      "name":  "החזרת תשובה ל-Base44",
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       1248,
+                                       480
+                                   ],
+                      "executeOnce":  true
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Purchases",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Date":  "={{ $json.body.date || $now.toFormat(\"yyyy-MM-dd\") }}",
+                                                                       "Supplier":  "={{ $json.body.supplier || \"\" }}",
+                                                                       "Product":  "={{ $json.body.product || \"\" }}",
+                                                                       "Qty":  "={{ Number($json.body.qty || 1) }}",
+                                                                       "UnitCost":  "={{ Number($json.body.unitCost || 0) }}",
+                                                                       "InvoiceNumber":  "={{ $json.body.invoiceNumber || \"\" }}"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-purchase",
+                      "name":  "קליטת רכש מספק (Purchases)",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       832,
+                                       208
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "={{ [\"SupplierInvoices\", \"GoodsReceipts\", \"StockCounts\"].includes($json.body.table) ? \"PATCH\" : \"POST\" }}",
+                                         "url":  "=https://api.airtable.com/v0/appFTiNC34hI8C5yd/{{ encodeURIComponent($json.body.table) }}",
+                                         "authentication":  "predefinedCredentialType",
+                                         "nodeCredentialType":  "airtableTokenApi",
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{ (() =\u003e {\n    const t = $json.body.table;\n    const f = { ...($json.body.fields || {}) };\n    const map = {\n      SupplierNumber: \u0027SupplierId\u0027,\n      Reference: \u0027DocNumber\u0027,\n      DocType: \u0027Type\u0027,\n      QtyTotal: \u0027TotalQty\u0027\n    };\n    for (const [from, to] of Object.entries(map)) {\n      if (f[from] !== undefined) {\n        if (!f[to]) f[to] = f[from];\n        delete f[from];\n      }\n    }\n    delete f.SupplierRef;\n    const mergeMap = { SupplierInvoices: \u0027InvoiceNumber\u0027, GoodsReceipts: \u0027DocNumber\u0027, StockCounts: \u0027CountNumber\u0027 };\n    if (mergeMap[t] \u0026\u0026 f[mergeMap[t]]) {\n      return JSON.stringify({\n        performUpsert: { fieldsToMergeOn: [mergeMap[t]] },\n        records: [{ fields: f }],\n        typecast: true\n      });\n    }\n    return JSON.stringify({ fields: f, typecast: true });\n  })() }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-save-generic",
+                      "name":  "שמירת רשומה גנרית ב-Airtable",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       624,
+                                       304
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "DELETE",
+                                         "url":  "=https://api.airtable.com/v0/appFTiNC34hI8C5yd/{{ encodeURIComponent($json.body.table) }}/{{ encodeURIComponent($json.body.recordId) }}",
+                                         "authentication":  "predefinedCredentialType",
+                                         "nodeCredentialType":  "airtableTokenApi",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-del-generic",
+                      "name":  "מחיקת רשומה מ-Airtable",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       304,
+                                       544
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "search",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "filterByFormula":  "={InvoiceNumber}={{ Number($(\u0027Webhook - בקשת מנהל (Admin)\u0027).item.json.body.invoiceNumber || 0) }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-find-inv-paid",
+                      "name":  "איתור חשבונית לעדכון סטטוס שולם",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       656,
+                                       16
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "matchingColumns":  [
+                                                                                 "id"
+                                                                             ],
+                                                         "value":  {
+                                                                       "id":  "={{ $json.id }}",
+                                                                       "Status":  "שולם"
+                                                                   }
+                                                     },
+                                         "options":  {
+                                                         "typecast":  true
+                                                     }
+                                     },
+                      "id":  "wf13-upd-inv-paid",
+                      "name":  "עדכון סטטוס חשבונית ל-שולם",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       864,
+                                       16
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "sendTo":  "={{ $(\"Webhook - בקשת מנהל (Admin)\").item.json.body.email || \"oshratbhlevi@gmail.com\" }}",
+                                         "subject":  "={{ \"קבלה עבור חשבונית מספר \" + ($(\"Webhook - בקשת מנהל (Admin)\").item.json.body.invoiceNumber || \"\") + \" — איי.איי אלקטרוניקה בע\\\"מ\" }}",
+                                         "message":  "={{ \u0027\u003cdiv dir=\"rtl\" style=\"font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f8fafc;padding:24px;border-radius:12px;\"\u003e\u0027\n        + \u0027\u003cdiv style=\"background:#0a2540;color:#fff;padding:22px 24px;border-radius:10px 10px 0 0;border-bottom:4px solid #38d9f5;text-align:center;\"\u003e\u0027\n        + \u0027\u003cimg src=\"https://lh3.googleusercontent.com/d/1VwOMEy0uAKU_gEdtwM4ye2QMoy8QSv3e=w500\" alt=\"איי.איי אלקטרוניקה בע\u0026quot;מ\" width=\"150\" style=\"border-radius:10px;display:block;margin:0 auto 12px;\" /\u003e\u0027\n        + \u0027\u003ch2 style=\"margin:0;font-size:21px;color:#fff;\"\u003eקבלה — אישור קבלת תשלום\u003c/h2\u003e\u0027\n        + \u0027\u003cdiv style=\"color:#38d9f5;font-size:13px;margin-top:4px;\"\u003eאיי.איי אלקטרוניקה בע\"מ | ח.פ. 515-678-923\u003c/div\u003e\u003c/div\u003e\u0027\n        + \u0027\u003cdiv style=\"background:#fff;padding:24px;border-radius:0 0 10px 10px;border:1px solid #e2e8f0;color:#1e293b;line-height:1.9;\"\u003e\u0027\n        + \u0027\u003cp style=\"margin-top:0;\"\u003eשלום \u003cstrong\u003e\u0027 + ($(\"Webhook - בקשת מנהל (Admin)\").item.json.body.customerName || $(\"Webhook - בקשת מנהל (Admin)\").item.json.body.customerId || \u0027לקוח יקר\u0027) + \u0027\u003c/strong\u003e,\u003c/p\u003e\u0027\n        + \u0027\u003cp\u003eתודה על התשלום! להלן פרטי הקבלה שלך:\u003c/p\u003e\u0027\n        + \u0027\u003ctable style=\"width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;\"\u003e\u0027\n        + \u0027\u003ctr\u003e\u003ctd style=\"padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;\"\u003eתאריך תשלום:\u003c/td\u003e\u003ctd style=\"padding:8px;border-bottom:1px solid #e2e8f0;font-weight:bold;\"\u003e\u0027 + ($(\"Webhook - בקשת מנהל (Admin)\").item.json.body.date || $now.toFormat(\"dd/MM/yyyy\")) + \u0027\u003c/td\u003e\u003c/tr\u003e\u0027\n        + \u0027\u003ctr\u003e\u003ctd style=\"padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;\"\u003eעבור חשבונית מספר:\u003c/td\u003e\u003ctd style=\"padding:8px;border-bottom:1px solid #e2e8f0;font-weight:bold;\"\u003e\u0027 + ($(\"Webhook - בקשת מנהל (Admin)\").item.json.body.invoiceNumber || \u0027—\u0027) + \u0027\u003c/td\u003e\u003c/tr\u003e\u0027\n        + \u0027\u003ctr\u003e\u003ctd style=\"padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;\"\u003eאמצעי תשלום:\u003c/td\u003e\u003ctd style=\"padding:8px;border-bottom:1px solid #e2e8f0;font-weight:bold;\"\u003e\u0027 + ($(\"Webhook - בקשת מנהל (Admin)\").item.json.body.paymentMethod || \u0027אשראי\u0027) + \u0027\u003c/td\u003e\u003c/tr\u003e\u0027\n        + \u0027\u003c/table\u003e\u0027\n        + \u0027\u003cdiv style=\"background:#0a2540;color:#fff;padding:14px 20px;border-radius:8px;display:flex;justify-content:space-between;font-size:17px;font-weight:bold;margin:18px 0;\"\u003e\u0027\n        + \u0027\u003cspan\u003eסכום שהתקבל:\u003c/span\u003e\u003cspan style=\"color:#38d9f5;\"\u003e\u0027 + ($(\"Webhook - בקשת מנהל (Admin)\").item.json.body.amount || 0) + \u0027 ₪\u003c/span\u003e\u003c/div\u003e\u0027\n        + \u0027\u003cp style=\"font-size:12px;color:#64748b;margin-bottom:0;text-align:center;\"\u003eאיי.איי אלקטרוניקה בע\"מ | רחוב הברזל 30, תל אביב | 03-555-1234 | support@ai-electronics.co.il\u003c/p\u003e\u0027\n        + \u0027\u003c/div\u003e\u003c/div\u003e\u0027 }}",
+                                         "options":  {
+                                                         "appendAttribution":  false
+                                                     }
+                                     },
+                      "id":  "wf13-receipt-gmail",
+                      "name":  "שליחת קבלה ללקוח במייל (Gmail)",
+                      "type":  "n8n-nodes-base.gmail",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       1088,
+                                       16
+                                   ],
+                      "webhookId":  "d0712eab-f5c1-4e9e-9fd4-a594b2a62ea4",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "5nXTotKYo22hHBL1",
+                                                              "name":  "Gmail account"
+                                                          }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "PATCH",
+                                         "url":  "=https://api.airtable.com/v0/appFTiNC34hI8C5yd/{{ encodeURIComponent($json.body.table) }}/{{ encodeURIComponent($json.body.recordId) }}",
+                                         "authentication":  "predefinedCredentialType",
+                                         "nodeCredentialType":  "airtableTokenApi",
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{ JSON.stringify({ fields: $json.body.fields || {}, typecast: true }) }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "wf13-upd-generic",
+                      "name":  "עדכון רשומה גנרי ב-Airtable",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.2,
+                      "position":  [
+                                       480,
+                                       448
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      }
+                  }
+              ],
+    "connections":  {
+                        "Webhook - בקשת מנהל (Admin)":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "אימות מפתח מנהל (X-Admin-Key)",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "אימות מפתח מנהל (X-Admin-Key)":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "ניתוב פעולות מנהל",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ],
+                                                                           [
+                                                                               {
+                                                                                   "node":  "דחייה — אין הרשאה (401)",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "ניתוב פעולות מנהל":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "יצירת קבלה (Receipts)",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ],
+                                                               [
+                                                                   {
+                                                                       "node":  "קליטת רכש מספק (Purchases)",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ],
+                                                               [
+                                                                   {
+                                                                       "node":  "שמירת רשומה גנרית ב-Airtable",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ],
+                                                               [
+                                                                   {
+                                                                       "node":  "עדכון רשומה גנרי ב-Airtable",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ],
+                                                               [
+                                                                   {
+                                                                       "node":  "מחיקת רשומה מ-Airtable",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "יצירת קבלה (Receipts)":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "איתור חשבונית לעדכון סטטוס שולם",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "איתור חשבונית לעדכון סטטוס שולם":  {
+                                                                "main":  [
+                                                                             [
+                                                                                 {
+                                                                                     "node":  "עדכון סטטוס חשבונית ל-שולם",
+                                                                                     "type":  "main",
+                                                                                     "index":  0
+                                                                                 }
+                                                                             ]
+                                                                         ]
+                                                            },
+                        "עדכון סטטוס חשבונית ל-שולם":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "שליחת קבלה ללקוח במייל (Gmail)",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "שליחת קבלה ללקוח במייל (Gmail)":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "החזרת תשובה ל-Base44",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "קליטת רכש מספק (Purchases)":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "החזרת תשובה ל-Base44",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "שמירת רשומה גנרית ב-Airtable":  {
+                                                             "main":  [
+                                                                          [
+                                                                              {
+                                                                                  "node":  "החזרת תשובה ל-Base44",
+                                                                                  "type":  "main",
+                                                                                  "index":  0
+                                                                              }
+                                                                          ]
+                                                                      ]
+                                                         },
+                        "עדכון רשומה גנרי ב-Airtable":  {
+                                                            "main":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "החזרת תשובה ל-Base44",
+                                                                                 "type":  "main",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                                        },
+                        "מחיקת רשומה מ-Airtable":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "החזרת תשובה ל-Base44",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 }
+}

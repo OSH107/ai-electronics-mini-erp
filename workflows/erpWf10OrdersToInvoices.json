@@ -1,0 +1,151 @@
+﻿{
+    "id":  "erpWf10OrdersToInvoices",
+    "name":  "WF10 - הזמנה חדשה ← יצירת חשבונית",
+    "nodes":  [
+                  {
+                      "id":  "s-wf10-main",
+                      "name":  "הסבר כללי",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -40,
+                                       -340
+                                   ],
+                      "parameters":  {
+                                         "content":  "## 📋 WF10 — הזמנה חדשה ← יצירת חשבונית אוטומטית\n**מטרה:** מופעל על הזמנה חדשה בטבלת `Orders` ופותח אוטומטית חשבונית חדשה בטבלת `Invoices` (שממשיכה ל-WF1 ו-WF8).",
+                                         "width":  720,
+                                         "height":  130,
+                                         "color":  5
+                                     }
+                  },
+                  {
+                      "id":  "wf10-trig",
+                      "name":  "Airtable Trigger - הזמנה חדשה",
+                      "type":  "n8n-nodes-base.airtableTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "parameters":  {
+                                         "pollTimes":  {
+                                                           "item":  [
+                                                                        {
+                                                                            "mode":  "everyMinute"
+                                                                        }
+                                                                    ]
+                                                       },
+                                         "authentication":  "airtableTokenApi",
+                                         "baseId":  {
+                                                        "__rl":  true,
+                                                        "value":  "appFTiNC34hI8C5yd",
+                                                        "mode":  "id"
+                                                    },
+                                         "tableId":  {
+                                                         "__rl":  true,
+                                                         "value":  "Orders",
+                                                         "mode":  "name"
+                                                     },
+                                         "triggerField":  "Created",
+                                         "additionalFields":  {
+
+                                                              }
+                                     }
+                  },
+                  {
+                      "id":  "s-wf10-n1",
+                      "name":  "הסבר - הזמנה",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -40,
+                                       -155
+                                   ],
+                      "parameters":  {
+                                         "content":  "🛒 **טריגר הזמנה חדשה**\nמזהה כל הזמנה חדשה שנוספת לטבלת Orders.",
+                                         "width":  210,
+                                         "height":  110,
+                                         "color":  4
+                                     }
+                  },
+                  {
+                      "id":  "wf10-create",
+                      "name":  "יצירת חשבונית ב-Invoices",
+                      "type":  "n8n-nodes-base.airtable",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       300,
+                                       0
+                                   ],
+                      "credentials":  {
+                                          "airtableTokenApi":  {
+                                                                   "id":  "pv4LRiDbnyHqYTqG",
+                                                                   "name":  "Airtable Personal Access Token account"
+                                                               }
+                                      },
+                      "parameters":  {
+                                         "operation":  "create",
+                                         "base":  {
+                                                      "__rl":  true,
+                                                      "value":  "appFTiNC34hI8C5yd",
+                                                      "mode":  "id"
+                                                  },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "Invoices",
+                                                       "mode":  "name"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "InvoiceNumber":  "=INV-{{ $json.fields.OrderNumber || $now.toFormat(\u0027yyyyMMddHHmm\u0027) }}",
+                                                                       "CustomerId":  "={{ $json.fields.CustomerId }}",
+                                                                       "Amount":  "={{ $json.fields.Amount || $json.fields.Total || 0 }}",
+                                                                       "Status":  "חדשה"
+                                                                   }
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     }
+                  },
+                  {
+                      "id":  "s-wf10-n2",
+                      "name":  "הסבר - חשבונית",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       260,
+                                       -155
+                                   ],
+                      "parameters":  {
+                                         "content":  "🧾 **פתיחת חשבונית**\nיוצר שורה חדשה ב-Invoices שמפעילה את WF1 ו-WF8.",
+                                         "width":  210,
+                                         "height":  110,
+                                         "color":  4
+                                     }
+                  }
+              ],
+    "connections":  {
+                        "Airtable Trigger - הזמנה חדשה":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "יצירת חשבונית ב-Invoices",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1"
+                 }
+}
