@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אושרת | מערכת Mini-ERP ו-BI מבוססת AI — איי.איי אלקטרוניקה</title>
+  <meta name="description" content="מערכת Mini-ERP ו-BI מקצה לקצה המשלבת 18+ שנות ניסיון בקמעונאות, ERP, Power BI ו-SQL עם אוטומציות n8n, Airtable, Base44 וסוכני AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #071b31;
+      --navy-mid: #0d2b4d;
+      --cyan: #06b6d4;
+      --cyan-glow: #22d3ee;
+      --indigo: #6366f1;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Nav */
+    nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.22);
+    }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #38bdf8);
+      color: #06182c;
+      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.32);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(6, 182, 212, 0.45); }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(7, 27, 49, 0.2);
+    }
+    .btn-navy:hover { background: var(--navy-mid); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--navy); }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-sm { padding: 8px 16px; font-size: 0.88rem; border-radius: 10px; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.22), transparent 42%),
+        linear-gradient(135deg, #061527 0%, #0b2545 55%, #0d3654 100%);
+      color: #fff;
+      padding: 72px 0 92px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #22d3ee, #a5f3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-note {
+      font-size: 0.86rem;
+      color: #94a3b8;
+    }
+
+    .hero-note code {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+    }
+
+    /* Live Architecture Glass Card */
+    .arch-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .arch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.86rem;
+      color: #94a3b8;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .arch-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .arch-step:last-child { margin-bottom: 0; }
+
+    .arch-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .arch-step strong { display: block; font-size: 0.92rem; color: #fff; }
+    .arch-step span { font-size: 0.8rem; color: #94a3b8; }
+
+    /* Stats */
+    .stats {
+      margin-top: -42px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover { transform: translateY(-4px); }
+
+    .stat-num {
+      font-size: 1.85rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--navy), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .stat-label { font-size: 0.86rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    /* Tech Stack Strip */
+    .stack-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Sections */
+    section { padding: 58px 0; }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    /* Before vs After */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .compare-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .compare-card.before { border-top: 4px solid #f43f5e; }
+    .compare-card.after { border-top: 4px solid #10b981; }
+
+    .compare-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--navy);
+    }
+
+    .compare-list { list-style: none; }
+    .compare-list li {
+      padding: 7px 0;
+      font-size: 0.95rem;
+      color: #334155;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    /* Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .shot-img-wrap { overflow: hidden; height: 210px; border-bottom: 1px solid var(--border); }
+
+    .shot-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+
+    .shot-card:hover img { transform: scale(1.04); }
+
+    .shot-body { padding: 18px 20px; }
+    .shot-body h3 { font-size: 1.04rem; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .shot-body p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Features */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 { font-size: 1.12rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .feature-card p { font-size: 0.94rem; color: var(--muted); }
+
+    /* CTA */
+    .cta-box {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.25), transparent 45%),
+        linear-gradient(135deg, #061527, #0d2e52);
+      color: #fff;
+      border-radius: 24px;
+      padding: 50px 32px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(7, 27, 49, 0.2);
+    }
+
+    .cta-box h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 10px; }
+    .cta-box p { color: #cbd5e1; max-width: 580px; margin: 0 auto 28px; font-size: 1.02rem; }
+    .cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .compare-grid, .showcase-grid, .grid-2 { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 50px 0 74px; }
+      .nav-actions .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-pulse"></span>
+        אושרת · ERP, Power BI, SQL &amp; AI
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="https://github.com/OSH107/ai-electronics-mini-erp" target="_blank">GitHub</a>
+        <a class="btn btn-navy btn-sm" href="https://smart-electronics-hub.base44.app" target="_blank">כניסה למערכת החיה</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">18+ שנות ניסיון בקמעונאות · ERP · Power BI · SQL</div>
+        <h1>מטכנולוגיה על הנייר — <span>למערכת ERP ו-BI שעובדת בשטח</span></h1>
+        <p>
+          מערכת Mini-ERP מלאה מקצה לקצה המודגמת על עסק לדוגמה (<strong>איי.איי אלקטרוניקה בע"מ</strong>) —
+          המשלבת חנות אונליין, פאנל ניהול ו-BI, 15 אוטומציות חכמות וסוכני AI, מתוך היכרות עמוקה של מעל 18 שנה עם תהליכים עסקיים אמיתיים.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://smart-electronics-hub.base44.app" target="_blank">🚀 כניסה למערכת החיה (Base44)</a>
+          <a class="btn btn-glass" href="https://github.com/OSH107/ai-electronics-mini-erp" target="_blank">💻 לצפייה ב-GitHub</a>
+        </div>
+        <div class="hero-note">
+          לפאנל הניהול וה-BI: לחצו "כניסת מנהל" בתחתית האתר · קוד הדגמה: <code>1234</code>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-header">
+          <span>ארכיטקטורת המערכת החיה</span>
+          <span class="live-pill">● LIVE</span>
+        </div>
+        <div class="arch-step">
+          <div class="arch-icon">🛒</div>
+          <div>
+            <strong>Base44 Storefront &amp; Admin BI</strong>
+            <span>חנות נגישה + דשבורד מנהל בזמן אמת</span>
+          </div>
+        </div>
+        <div class="arch-step">
+          <div class="arch-icon">⚡</div>
+          <div>
+            <strong>n8n — 15 אוטומציות (0 נודי Code)</strong>
+            <span>הפרדת Public API ו-Admin API מאובטח</span>
+          </div>
+        </div>
+        <div class="arch-step">
+          <div class="arch-icon">🗄️</div>
+          <div>
+            <strong>Airtable — 15 טבלאות מקושרות</strong>
+            <span>מלאי, פחת, רכש, מכר, חשבוניות וקבלות</span>
+          </div>
+        </div>
+        <div class="arch-step">
+          <div class="arch-icon">🤖</div>
+          <div>
+            <strong>Qdrant RAG + Telegram + WhatsApp</strong>
+            <span>2 סוכני AI + הפקה ומשלוח מסמכים אוטומטי</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container stats">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">18+</div>
+        <div class="stat-label">שנות ניסיון בקמעונאות, ERP ו-BI</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">אוטומציות n8n (ללא קוד מיותר)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">טבלאות Airtable מקושרות</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">סוכני AI בטלגרם עם RAG</div>
+      </div>
+    </div>
+
+    <div class="stack-strip">
+      <span class="pill">Power BI</span>
+      <span class="pill">SQL</span>
+      <span class="pill">ERP &amp; BI</span>
+      <span class="pill">n8n</span>
+      <span class="pill">Airtable</span>
+      <span class="pill">Base44</span>
+      <span class="pill">Qdrant RAG</span>
+      <span class="pill">OpenAI</span>
+      <span class="pill">WhatsApp WAHA</span>
+      <span class="pill">Telegram Bots</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <span class="section-tag">הערך המוסף שלי</span>
+      <h2 class="section-title">למה המערכת הזו בנויה אחרת?</h2>
+      <p class="section-sub">
+        לאורך מעל 18 שנה בחברה קמעונאית גדולה עבדתי יום-יום מול מערכות ERP ו-BI, ניתחתי נתונים ב-<strong>Power BI ו-SQL</strong> והובלתי הטמעות של תהליכים עסקיים.
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-card before">
+          <h3>❌ מה שקורה ברוב העסקים</h3>
+          <ul class="compare-list">
+            <li><span>•</span> מערכות ואקסלים מפוזרים שלא מדברים אחד עם השני</li>
+            <li><span>•</span> ניהול מלאי חלקי — ללא סנכרון שוטף בין ספירות, איזונים, קליטת סחורה ומכירות</li>
+            <li><span>•</span> תעודות משלוח וחשבוניות ספק שלא נסגרות אחת מול השנייה</li>
+            <li><span>•</span> פניות, הזמנות וגבייה שמתפספסות בגלל חוסר מעקב וחזרה מאוחרת ללקוחות</li>
+          </ul>
+        </div>
+        <div class="compare-card after">
+          <h3>✅ מה שהמערכת שבניתי פותרת</h3>
+          <ul class="compare-list">
+            <li><span>•</span> חנות, מלאי, רכש, מכר והנהלת חשבונות מחוברים במקום אחד בזמן אמת</li>
+            <li><span>•</span> מלאי מדויק וחי — מסונכרן אוטומטית עם ספירות, איזונים, קליטות סחורה והתראות מלאי נמוך</li>
+            <li><span>•</span> הפקת חשבוניות וקבלות לפי כללי המס בישראל (18% מע"מ) ומעקב גבייה מלא</li>
+            <li><span>•</span> קליטת לידים, משימות חזרה אוטומטיות וסוכני AI לשירות לקוחות ולמנהל מהנייד</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <span class="section-tag">הצצה למוצר</span>
+      <h2 class="section-title">איך זה נראה בפועל</h2>
+      <p class="section-sub">לחצו על כל מסך כדי להיכנס ולהתנסות במערכת החיה.</p>
+      <div class="showcase-grid">
+        <a class="shot-card" href="https://smart-electronics-hub.base44.app" target="_blank">
+          <div class="shot-img-wrap">
+            <img src="./screenshots/landing.png" alt="דף הנחיתה והחנות ב-Base44" />
+          </div>
+          <div class="shot-body">
+            <h3>חנות ודף נחיתה נגיש</h3>
+            <p>קטלוג חי, עגלת קניות, סליקה / העברה בנקאית וקליטת לידים אוטומטית.</p>
+          </div>
+        </a>
+        <a class="shot-card" href="https://smart-electronics-hub.base44.app" target="_blank">
+          <div class="shot-img-wrap">
+            <img src="./screenshots/catalog.png" alt="קטלוג מוצרים והתאמה חכמה" />
+          </div>
+          <div class="shot-body">
+            <h3>קטלוג חכם והתאמת מוצרים</h3>
+            <p>סינון מהיר, התאמת מוצרים לצורך הלקוח ושליחת הצעת מחיר אוטומטית.</p>
+          </div>
+        </a>
+        <a class="shot-card" href="https://smart-electronics-hub.base44.app" target="_blank">
+          <div class="shot-img-wrap">
+            <img src="./screenshots/admin.png" alt="פאנל הניהול וה-BI ב-Base44" />
+          </div>
+          <div class="shot-body">
+            <h3>פאנל ניהול ו-BI למנהל</h3>
+            <p>מלאי, שווי פחת, רכש, מכר יומי, דוחות רווחיות וגביית תשלומים.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <span class="section-tag">מאחורי הקלעים</span>
+      <h2 class="section-title">יכולות מרכזיות במערכת</h2>
+      <p class="section-sub">ארכיטקטורה מודולרית, מאובטחת ומוכנה לעבודה עסקית בישראל.</p>
+      <div class="grid-2">
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>מלאי, רכש ומכר בזמן אמת</h3>
+          <p>15 טבלאות מקושרות ב-Airtable כולל ספירות מלאי, פחת, קליטות סחורה, חשבוניות ספקים והתראות מלאי נמוך עם סגירה אוטומטית.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧾</div>
+          <h3>תאימות לכללי המס בישראל</h3>
+          <p>חישוב מע"מ 18%, הפרדה מלאה בין חשבונית מס/קבלה בסליקה לבין חשבונית מס בלבד בהעברה בנקאית + הפקת קבלה בקליטת תשלום.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>אוטומציה ואבטחה מפוצלת</h3>
+          <p>שמירה אוטומטית ב-Google Drive, משלוח ב-WhatsApp וב-Gmail, והפרדת Public Storefront API מ-Admin API מוגן ב-Header סודי.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>סוכני AI עם זיכרון ו-RAG</h3>
+          <p>בוט שירות לקוחות 24/7 ובוט מנהל בטלגרם (Qdrant RAG) עם הרשאות דינמיות לשליפת נתונים וביצוע פעולות מהנייד.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="cta-box">
+        <h2>רוצים להפוך תהליכים ידניים בעסק למערכת חכמה?</h2>
+        <p>אשמח לשמוע על העסק שלכם ולהראות איך אפשר לחבר את המלאי, המכירות והנתונים שלכם לאוטומציה שעובדת באמת.</p>
+        <div class="cta-buttons">
+          <a class="btn btn-whatsapp" href="https://wa.me/972543320744?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A9%D7%A8%D7%AA%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20%D7%94-Mini-ERP%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank">💬 שלחו הודעה ב-WhatsApp</a>
+          <a class="btn btn-glass" href="tel:0543320744">📞 054-332-0744</a>
+          <a class="btn btn-glass" href="mailto:zoharr107@gmail.com">✉️ zoharr107@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      נבנה על ידי אושרת · מערכת Mini-ERP &amp; BI (מודגם על עסק לדוגמה — איי.איי אלקטרוניקה) ·
+      <a href="https://smart-electronics-hub.base44.app" target="_blank" style="text-decoration: underline;">המערכת החיה</a> ·
+      <a href="https://github.com/OSH107/ai-electronics-mini-erp" target="_blank" style="text-decoration: underline;">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>
