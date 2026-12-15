@@ -52,7 +52,8 @@
                                                    },
                                          "options":  {
 
-                                                     }
+                                                     },
+                                         "filterByFormula":  "OR({PdfUrl}=\u0027\u0027, FIND(\u0027rec-\u0027, {PdfUrl})\u003e0)"
                                      },
                       "id":  "wf11-air",
                       "name":  "שליפת קבלות מוכנות להפקה",
@@ -195,14 +196,14 @@
                                                          "mappingMode":  "defineBelow",
                                                          "value":  {
                                                                        "id":  "={{ $(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.id }}",
-                                                                       "Status":  "הופק"
+                                                                       "PdfUrl":  "={{ $(\u0027העלאה ל-Google Drive\u0027).item.json.webViewLink }}"
                                                                    },
                                                          "matchingColumns":  [
                                                                                  "id"
                                                                              ]
                                                      },
                                          "options":  {
-
+                                                         "typecast":  true
                                                      }
                                      },
                       "id":  "wf11-upd",
@@ -237,15 +238,16 @@
                                          "columns":  {
                                                          "mappingMode":  "defineBelow",
                                                          "value":  {
-                                                                       "FileName":  "={{ $(\u0027העלאה ל-Google Drive\u0027).item.json.name }}",
-                                                                       "DriveLink":  "={{ $(\u0027העלאה ל-Google Drive\u0027).item.json.webViewLink }}",
-                                                                       "DocType":  "קבלה",
-                                                                       "Year":  "={{ $now.year }}",
-                                                                       "Month":  "={{ $now.month }}"
+                                                                       "FileId":  "={{ \u0027FILE-\u0027 + $now.toFormat(\u0027yyyyMMdd-HHmmss\u0027) }}",
+                                                                       "Name":  "={{ $(\u0027העלאה ל-Google Drive\u0027).item.json.name }}",
+                                                                       "Category":  "קבלה",
+                                                                       "RelatedEntity":  "={{ $(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.ReceiptNumber || $(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.CustomerId || \u0027\u0027 }}",
+                                                                       "FileUrl":  "={{ $(\u0027העלאה ל-Google Drive\u0027).item.json.webViewLink }}",
+                                                                       "Notes":  "={{ \u0027הופק אוטומטית ע\"י WF11 · סכום: \u0027 + ($(\u0027שליפת קבלות מוכנות להפקה\u0027).item.json.Amount || 0) + \u0027 ₪\u0027 }}"
                                                                    }
                                                      },
                                          "options":  {
-
+                                                         "typecast":  true
                                                      }
                                      },
                       "id":  "wf11-files",
